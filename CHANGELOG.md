@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not released yet)
+## 0.2.0
 
 - Added the Carved Pipe. Fill it with dandelions, thistle, barley, cloudberries or magecap, each with its own buff and smoke.
 
