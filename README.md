@@ -2,7 +2,7 @@
 
 ![The five cigs up close and in a viking's mouth: Meadows Lights, Swamp Menthols, Frost Menthols, Plains Reds and the Yggdrasil Cigar](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/previews/variants.png)
 
-Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while it burns. Five kinds, from a humble dandelion roll-up to a glowing Yggdrasil cigar.
+Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while it burns. There are five kinds, from a humble dandelion roll-up to a glowing Yggdrasil cigar, plus a carved pipe you can refill with different herbs.
 
 ## The cigs
 
@@ -38,7 +38,15 @@ A fat cigar with glowing runes, golden smoke and sparkles. **+50% eitr regen** f
 
 ## The pipe
 
-Craft a **Carved Pipe** once and keep it. Drag a herb onto it in your inventory to fill the bowl, then equip it to light it. When the bowl is empty the pipe goes out, and you can fill it again. Filling it early throws away what was left.
+![A bearded viking at night with a carved pipe in their mouth, blue smoke rising from the bowl](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/refillable-pipe.png)
+
+Craft a **Carved Pipe** once and keep it. The herb you put in it decides the buff and the color of the smoke.
+
+1. Drag at least 3 of a herb onto the pipe in your inventory. It takes 3.
+2. Equip the pipe to light it. Take it out to save the rest for later.
+3. When the bowl is empty the pipe goes out, but stays in your mouth. Fill it again whenever you like.
+
+To switch herbs, drag a different one onto the pipe. What was left in the bowl is lost.
 
 | Herb | Effect | Smoke |
 |---|---|---|
@@ -53,7 +61,7 @@ A bowl burns for 10 minutes. The pipe is made from 5 Fine wood and 2 Bone fragme
 ## Install
 
 - **Server or host:** required.
-- **Players:** only those who want cigs. Players without the mod, including on console, can still join. They just don't see cigs or smoke.
+- **Players:** only those who want to smoke. Players without the mod, including on console, can still join. They just don't see cigs, pipes or smoke.
 
 1. Install with Gale or another Thunderstore mod manager. BepInEx and Jotunn install with it.
 2. Start Valheim.
@@ -72,7 +80,7 @@ To install by hand, install BepInExPack and Jotunn, then put `CigarettesWithBuff
 
 Equip a cig to light it. It goes in the trinket slot and appears in your mouth, even with a helmet on. Take it out to save the rest for later.
 
-Cigs can't be repaired, and they can't go in chests, carts or ships. You keep them when you die. This protects them: a player without the mod could otherwise delete them by using the same chest.
+Cigs and pipes can't be repaired, and they can't go in chests, carts or ships. You keep them when you die. This protects them: a player without the mod could otherwise delete them by using the same chest.
 
 ## Settings
 
@@ -81,7 +89,7 @@ The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears af
 | Setting | Default | What it does |
 |---|---|---|
 | `General` / `Enabled` | `true` | Turns the mod on or off. Needs a restart |
-| Each cig / `Recipe` | see above | Ingredients. The server decides |
+| Each cig, `Carved Pipe` / `Recipe` | see above | Ingredients. The server decides |
 | Each cig / `BurnSeconds` | `300`, cigar `600` | Burn time while worn. The server decides |
 | `Meadows Lights`, `Plains Reds` / `StaminaRegenPercent` | `25`, `60` | Extra stamina regen in percent. The server decides |
 | `Swamp Menthols` / `PoisonResistancePercent` | `50` | How much less poison damage you take. The server decides |
@@ -96,7 +104,7 @@ The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears af
 | `Magecap Pipe` / `FallDamagePercent` | `50` | How much less fall damage you take. The server decides |
 | `Visuals` / `SmokeAmount` | `1` | Smoke trail and exhaled puffs on your screen. 0 turns them off |
 | `Visuals` / `HazeAmount` | `1` | Faint haze around smokers on your screen. 0 turns it off |
-| `Visuals` / `MouthOffset`, `MouthRotation` | | Position and angle of the cig on your screen |
+| `Visuals` / `MouthOffset`, `MouthRotation` | | Position and angle of the cig or pipe on your screen |
 
 Resistances don't stack with meads or armor: the strongest one counts.
 
