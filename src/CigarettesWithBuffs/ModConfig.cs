@@ -21,28 +21,63 @@ namespace CigarettesWithBuffs
 
             foreach (CigaretteDefinition cig in CigaretteDefinition.All)
             {
-                cig.Recipe = config.Bind(cig.DisplayName, "Recipe", cig.DefaultRecipe,
-                    Synced("Ingredients, written as ItemName:Amount and separated by commas."));
+                if (cig.IsCrafted)
+                {
+                    cig.Recipe = config.Bind(cig.DisplayName, "Recipe", cig.DefaultRecipe,
+                        Synced("Ingredients, written as ItemName:Amount and separated by commas."));
+                    cig.Recipe.SettingChanged += OnGameplayChanged;
+                }
+                if (!cig.Burns) continue;
+                if (cig.IsPipe)
+                {
+                    cig.Herb = config.Bind(cig.DisplayName, "Herb", cig.DefaultHerb,
+                        Synced("The item that fills the bowl and how many it takes, written as ItemName:Amount."));
+                    cig.Herb.SettingChanged += OnGameplayChanged;
+                }
                 cig.BurnSeconds = config.Bind(cig.DisplayName, "BurnSeconds", cig.DefaultBurnSeconds,
                     Synced("How long one cig burns while worn, in seconds.", new AcceptableValueRange<float>(10f, 7200f)));
                 if (cig.DefaultStaminaRegenPercent > 0f)
                 {
-                    cig.StaminaRegenPercent = Percent(config, cig, "StaminaRegenPercent", cig.DefaultStaminaRegenPercent, 500f,
+                    cig.StaminaRegenPercent = Amount(config, cig, "StaminaRegenPercent", cig.DefaultStaminaRegenPercent, 500f,
                         "Extra stamina regeneration while smoking, in percent. 25 means +25%.");
                 }
                 if (cig.DefaultEitrRegenPercent > 0f)
                 {
-                    cig.EitrRegenPercent = Percent(config, cig, "EitrRegenPercent", cig.DefaultEitrRegenPercent, 500f,
+                    cig.EitrRegenPercent = Amount(config, cig, "EitrRegenPercent", cig.DefaultEitrRegenPercent, 500f,
                         "Extra eitr regeneration while smoking, in percent. 50 means +50%.");
                 }
                 if (cig.DefaultResistancePercent > 0f)
                 {
-                    cig.ResistancePercent = Percent(config, cig, cig.Resists + "ResistancePercent", cig.DefaultResistancePercent, 100f,
+                    cig.ResistancePercent = Amount(config, cig, cig.Resists + "ResistancePercent", cig.DefaultResistancePercent, 100f,
                         "How much less " + cig.Resists.ToString().ToLowerInvariant() + " damage you take while smoking, in percent. 100 means none at all." +
                         (cig.Resists == HitData.DamageType.Frost ? " The cig keeps off Cold and Freezing at any value." : "") +
                         " Doesn't stack with other resistances: the strongest one counts.");
                 }
-                cig.Recipe.SettingChanged += OnGameplayChanged;
+                if (cig.DefaultRunStaminaPercent > 0f)
+                {
+                    cig.RunStaminaPercent = Amount(config, cig, "RunStaminaPercent", cig.DefaultRunStaminaPercent, 100f,
+                        "How much less stamina running costs while smoking, in percent.");
+                }
+                if (cig.DefaultSneakPercent > 0f)
+                {
+                    cig.SneakPercent = Amount(config, cig, "SneakPercent", cig.DefaultSneakPercent, 100f,
+                        "How much less noise you make, and how much harder you are to see while sneaking, in percent.");
+                }
+                if (cig.DefaultCarryWeight > 0f)
+                {
+                    cig.CarryWeight = Amount(config, cig, "CarryWeight", cig.DefaultCarryWeight, 1000f,
+                        "Extra carry weight while smoking.");
+                }
+                if (cig.DefaultSkillPercent > 0f)
+                {
+                    cig.SkillPercent = Amount(config, cig, "SkillPercent", cig.DefaultSkillPercent, 500f,
+                        "How much faster skills go up while smoking, in percent.");
+                }
+                if (cig.DefaultFallDamagePercent > 0f)
+                {
+                    cig.FallDamagePercent = Amount(config, cig, "FallDamagePercent", cig.DefaultFallDamagePercent, 100f,
+                        "How much less fall damage you take while smoking, in percent.");
+                }
                 cig.BurnSeconds.SettingChanged += OnGameplayChanged;
             }
 
@@ -61,7 +96,7 @@ namespace CigarettesWithBuffs
             MouthRotation.SettingChanged += OnVisualsChanged;
         }
 
-        private static ConfigEntry<float> Percent(ConfigFile config, CigaretteDefinition cig, string key, float value, float max, string text)
+        private static ConfigEntry<float> Amount(ConfigFile config, CigaretteDefinition cig, string key, float value, float max, string text)
         {
             ConfigEntry<float> entry = config.Bind(cig.DisplayName, key, value, Synced(text, new AcceptableValueRange<float>(0f, max)));
             entry.SettingChanged += OnGameplayChanged;

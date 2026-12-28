@@ -33,13 +33,14 @@ namespace CigarettesWithBuffs.Patches
         private static void Postfix(Container __instance) => Containers.Add(__instance.GetInventory());
     }
 
-    // Dragging. This also covers dragging a chest item onto a cig, which would swap the two.
+    // Dragging. A herb dropped on a pipe fills it. This also covers dragging a chest item onto a cig, which would swap the two.
     [HarmonyPatch(typeof(InventoryGrid), nameof(InventoryGrid.DropItem))]
     internal static class DropOnGridPatch
     {
-        private static bool Prefix(InventoryGrid __instance, Inventory fromInventory, ItemDrop.ItemData item, Vector2i pos, ref bool __result)
+        private static bool Prefix(InventoryGrid __instance, Inventory fromInventory, ItemDrop.ItemData item, int amount, Vector2i pos, ref bool __result)
         {
             Inventory target = __instance.GetInventory();
+            if (Pipes.TryFill(target.GetItemAt(pos.x, pos.y), fromInventory, item, amount, out __result)) return false;
             if (target == fromInventory) return true;
             if (!Containers.Refuses(target, item) && !Containers.Refuses(fromInventory, target.GetItemAt(pos.x, pos.y))) return true;
             Containers.Explain();

@@ -49,11 +49,11 @@ namespace CigarettesWithBuffs
             AddHaze(parent, color);
         }
 
-        internal static void Place(Transform parent, Vector3 filter, Vector3 tip)
+        internal static void Place(Transform parent, Vector3 filter, Vector3 tip, Vector3 glowOffset)
         {
             Move(parent, Trail, tip);
             Move(parent, Sparkle, tip);
-            Move(parent, Glow, tip + new Vector3(0f, 0f, 0.02f));
+            Move(parent, Glow, tip + glowOffset);
             Move(parent, Exhale, filter + new Vector3(-0.012f, 0f, 0.03f));
         }
 

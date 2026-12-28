@@ -23,5 +23,13 @@ namespace CigarettesWithBuffs.Logic
             }
             return true;
         }
+
+        // For settings that name a single item, such as "Dandelion:3".
+        internal static bool TryParseOne(string text, out KeyValuePair<string, int> ingredient)
+        {
+            bool valid = TryParse(text, out List<KeyValuePair<string, int>> ingredients) && ingredients.Count == 1;
+            ingredient = valid ? ingredients[0] : default(KeyValuePair<string, int>);
+            return valid;
+        }
     }
 }

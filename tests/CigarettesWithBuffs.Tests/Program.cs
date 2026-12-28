@@ -18,6 +18,15 @@ internal static class Program
         {
             Test("recipe: rejects " + (bad == null ? "null" : "\"" + bad + "\""), () => Check(!RecipeText.TryParse(bad, out _)));
         }
+        Test("herb: reads one item", () =>
+        {
+            Check(RecipeText.TryParseOne("Dandelion:3", out KeyValuePair<string, int> herb));
+            Check(herb.Key == "Dandelion" && herb.Value == 3);
+        });
+        foreach (string bad in new[] { null, "", "Dandelion", "Dandelion:0", "Dandelion:3,Thistle:3" })
+        {
+            Test("herb: rejects " + (bad == null ? "null" : "\"" + bad + "\""), () => Check(!RecipeText.TryParseOne(bad, out _)));
+        }
         Test("burn: a full cig lasts the whole burn time", () =>
         {
             Check(Near(Burn.After(100f, 300f, 150f, 1f), 50f));

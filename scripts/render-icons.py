@@ -1,4 +1,4 @@
-"""Renders the variants' inventory icons from the converted models. Run from the project root after convert-model.py."""
+"""Renders the variants' inventory icons from the converted models. Run from the project root after convert-model.py and convert-pipe.py."""
 import struct,numpy as np
 from PIL import Image
 A='src/CigarettesWithBuffs/Assets/'
@@ -20,7 +20,7 @@ def raster(m,V,R,scale,ctr,W,H,img=None,zb=None,cull=True):
         z=Z[a[0]]+p*(Z[a[1]]-Z[a[0]])+q*(Z[a[2]]-Z[a[0]]);k=(p>=0)&(q>=0)&(p+q<=1);k&=z<zb[gy,gx]
         if not k.any(): continue
         w=np.stack([1-p[k]-q[k],p[k],q[k]],1);uv=w@t[a];nn=w@Q[a];nn/=np.linalg.norm(nn,axis=1)[:,None]+1e-9
-        iu=np.clip((uv[:,0]*256).astype(int),0,255);iv=np.clip(((1-uv[:,1])*256).astype(int),0,255)
+        iu=np.clip((uv[:,0]*len(B)).astype(int),0,len(B)-1);iv=np.clip(((1-uv[:,1])*len(B)).astype(int),0,len(B)-1)
         zb[gy[k],gx[k]]=z[k];img[gy[k],gx[k],:3]=np.clip(B[iv,iu]*(.42+.7*np.clip(nn@l,0,1))[:,None]+E[iv,iu]*1.6,0,255);img[gy[k],gx[k],3]=255
     return img
 
@@ -29,3 +29,19 @@ for k in('swamp','frost','plains','yggdrasil'):
     im=raster(m,V,rz(38)@rx(-12)@ry(75)@rz(200),512*.84,np.array([0,0,.5]),512,512)
     ic=Image.fromarray(im.astype(np.uint8),'RGBA');b=ic.getbbox();print(k,b);assert b[0]>0 and b[1]>0 and b[2]<512 and b[3]<512
     ic=ic.resize((128,128),Image.LANCZOS);ic.save(A+'icon_'+k+'.png',optimize=True)
+
+# The pipe: one icon for the empty pipe, and one with colored smoke for each filling.
+m=load('pipe');c=(m[0].max(0)+m[0].min(0))/2;R=rx(-28)@ry(90)
+fillings=dict(dandelion=((1,.45,.15),(225,225,214)),thistle=((.3,.55,1),(120,165,255)),barley=((1,.65,.2),(255,215,110)),cloudberry=((1,.4,.1),(255,150,80)),magecap=((.7,.3,1),(190,120,255)))
+for k,(ember,smoke) in dict(empty=((0,0,0),None),**fillings).items():
+    im=raster((*m[:5],m[5]*np.array(ember)),m[0],R,455,c,512,512)
+    im[...,:3]=np.clip(im[...,:3]*1.25,0,255)
+    ic=Image.fromarray(im.astype(np.uint8),'RGBA');b=ic.getbbox();assert b[0]>0 and b[1]>0 and b[2]<512 and b[3]<512,b
+    if smoke:
+        e=(np.array([.065,-.329,.883])-c)@R.T*455;x0,y0=256+e[0],256-e[1]
+        gy,gx=np.mgrid[0:512,0:512];a=np.zeros((512,512))
+        for t in np.linspace(0,1,60):
+            r=12+34*t;a=np.maximum(a,np.exp(-((gx-x0-26*np.sin(t*7)*t**.5)**2+(gy-y0+t*(y0-55))**2)/(2*(r*.55)**2))*(1-t*.55))
+        puff=np.dstack([np.full((512,512,3),smoke),np.clip(a*235,0,255)]).astype(np.uint8)
+        ic=Image.alpha_composite(ic,Image.fromarray(puff,'RGBA'))
+    ic.resize((128,128),Image.LANCZOS).save(A+'icon_pipe'+('_'+k if smoke else '')+'.png',optimize=True)

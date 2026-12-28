@@ -250,18 +250,31 @@ More cigs:
 - [ ] **Salty Seadog:** works as a passenger, including when the player steering doesn't have the mod
 - [ ] **Deep North cig:** name, ingredient and effect decided
 
-Refillable pipe (design proposed, not approved yet):
+Refillable pipe (approved by the owner, 2026-12-28):
 
 - Model: `assets/glb/pipe1.glb`, "Wooden Tobacco Pipe" by Global Digital Heritage and GDH-Afrika, CC BY 4.0. The README must credit it when it ships.
 - It is a trinket like the cigs, but it is never used up. When the bowl is empty it goes out and stays in the inventory.
 - To refill it, drag a herb onto it in the inventory. The herb decides the buff and smoke color.
+- The empty pipe and each filling are separate items. Filling and going out turn the same inventory item into another one (`Pipes.cs`), so saving, tooltips and the smoke other players see need no extra networking.
+- `scripts/convert-pipe.py` makes the model. The empty pipe is made from 5 fine wood and 2 bone fragments at a level 2 workbench. A bowl burns for 10 minutes.
+
+| Herb (3 per bowl) | Buff | Smoke |
+|---|---|---|
+| Dandelion | -20% running stamina | Pale white |
+| Thistle | -30% noise and visibility | Blue |
+| Barley | +50 carry weight | Golden |
+| Cloudberries | +20% skill gain | Orange |
+| Magecap | -50% fall damage | Purple |
+
 - Filling a bowl that isn't empty throws away what was left.
 - It follows the same container and death rules as cigs. It can't be repaired, because that would be a free refill.
 
-- [ ] Refill method, herbs and buffs approved by the owner
-- [ ] Model reduced from 100,000 triangles to a few thousand, with the normal map or baked detail compared in game
+- [x] Refill method, herbs and buffs approved by the owner
+- [x] Model reduced from 100,000 to 6,000 triangles, with the scan's colors baked onto a 512 px texture
+- [ ] Model and glowing bowl look right in game
+- [x] All six pipe items register, and filling, refusing and saving work on a local headless server (temporary test plugin, 2026-12-28)
 - [ ] Sits in the mouth by the stem, and smoke rises from the bowl
-- [ ] Filling, burning, going out and refilling work, and the herb and remaining burn survive a relog
+- [ ] Filling by dragging, burning, going out and refilling work in game, and the herb and remaining burn survive a relog
 - [ ] Other players with the mod see the right smoke color
 
 - [ ] 0.2.0 tested and released

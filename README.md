@@ -36,6 +36,20 @@ Thicker, with heavier smoke. **+60% stamina regen** for 5 minutes.
 
 A fat cigar with glowing runes, golden smoke and sparkles. **+50% eitr regen** for 10 minutes.
 
+## The pipe
+
+Craft a **Carved Pipe** once and keep it. Drag a herb onto it in your inventory to fill the bowl, then equip it to light it. When the bowl is empty the pipe goes out, and you can fill it again. Filling it early throws away what was left.
+
+| Herb | Effect | Smoke |
+|---|---|---|
+| 3 Dandelion | Running costs 20% less stamina | Pale white |
+| 3 Thistle | 30% less noise, and harder to see while sneaking | Blue |
+| 3 Barley | +50 carry weight | Golden |
+| 3 Cloudberries | Skills go up 20% faster | Orange |
+| 3 Magecap | -50% fall damage | Purple |
+
+A bowl burns for 10 minutes. The pipe is made from 5 Fine wood and 2 Bone fragments at a level 2 workbench.
+
 ## Install
 
 - **Server or host:** required.
@@ -73,6 +87,13 @@ The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears af
 | `Swamp Menthols` / `PoisonResistancePercent` | `50` | How much less poison damage you take. The server decides |
 | `Frost Menthols` / `FrostResistancePercent` | `50` | How much less frost damage you take. The server decides |
 | `Yggdrasil Cigar` / `EitrRegenPercent` | `50` | Extra eitr regen in percent. The server decides |
+| Each filled pipe / `Herb` | see above | What fills the bowl, and how many. The server decides |
+| Each filled pipe / `BurnSeconds` | `600` | Burn time of one bowl. The server decides |
+| `Dandelion Pipe` / `RunStaminaPercent` | `20` | How much less stamina running costs. The server decides |
+| `Thistle Pipe` / `SneakPercent` | `30` | How much quieter and harder to see you are. The server decides |
+| `Barley Pipe` / `CarryWeight` | `50` | Extra carry weight. The server decides |
+| `Cloudberry Pipe` / `SkillPercent` | `20` | How much faster skills go up. The server decides |
+| `Magecap Pipe` / `FallDamagePercent` | `50` | How much less fall damage you take. The server decides |
 | `Visuals` / `SmokeAmount` | `1` | Smoke trail and exhaled puffs on your screen. 0 turns them off |
 | `Visuals` / `HazeAmount` | `1` | Faint haze around smokers on your screen. 0 turns it off |
 | `Visuals` / `MouthOffset`, `MouthRotation` | | Position and angle of the cig on your screen |
@@ -84,3 +105,5 @@ The world's durability setting also changes the burn time.
 ## Credits
 
 The cigarette model is based on ["Cigarette - daily3D"](https://sketchfab.com/3d-models/cigarette-daily3d-eff40b1550e0466a9c3273a519139143) by [RomanMaksy](https://sketchfab.com/RomanMaksy), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Changes: converted to another format, rescaled, reshaped and repainted for the variants, textures reduced, and normal and roughness maps removed. The inventory icons are renders of the same model.
+
+The pipe model is based on ["Wooden Tobacco Pipe"](https://sketchfab.com/3d-models/wooden-tobacco-pipe-c34fa8b32eed4205a5f43fe241c931bf) by [Global Digital Heritage and GDH-Afrika](https://sketchfab.com/GlobalDigitalHeritage), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Changes: converted to another format, turned, reduced to fewer triangles, colors moved to a smaller texture, normal map removed, and tobacco added to the bowl. The pipe icons are renders of the same model, with smoke added.

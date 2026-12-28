@@ -16,6 +16,13 @@ namespace CigarettesWithBuffs
         {
             m_staminaRegenMultiplier = 1f + (Definition.StaminaRegenPercent?.Value ?? 0f) / 100f;
             m_eitrRegenMultiplier = 1f + (Definition.EitrRegenPercent?.Value ?? 0f) / 100f;
+            m_runStaminaDrainModifier = -(Definition.RunStaminaPercent?.Value ?? 0f) / 100f;
+            m_noiseModifier = -(Definition.SneakPercent?.Value ?? 0f) / 100f;
+            m_stealthModifier = m_noiseModifier;
+            m_addMaxCarryWeight = Definition.CarryWeight?.Value ?? 0f;
+            m_raiseSkill = Definition.SkillPercent != null ? Skills.SkillType.All : Skills.SkillType.None;
+            m_raiseSkillModifier = (Definition.SkillPercent?.Value ?? 0f) / 100f;
+            m_fallDamageModifier = -(Definition.FallDamagePercent?.Value ?? 0f) / 100f;
         }
 
         public override void OnDamaged(HitData hit, Character attacker)
@@ -43,6 +50,10 @@ namespace CigarettesWithBuffs
         public override string GetTooltipString()
         {
             string text = base.GetTooltipString();
+            if (Definition.SkillPercent != null)
+            {
+                text += "$cigarettes_skills: <color=orange>+" + Definition.SkillPercent.Value.ToString("0") + "%</color>\n";
+            }
             if (Definition.ResistancePercent == null) return text;
             text += "$cigarettes_" + Definition.Resists.ToString().ToLowerInvariant() + "damage: <color=orange>-" +
                     Definition.ResistancePercent.Value.ToString("0") + "%</color>\n";

@@ -10,6 +10,7 @@ namespace CigarettesWithBuffs
 
         // Public so that Unity copies them from the prefab to each worn cig.
         public Vector3 Tip;
+        public Vector3 GlowOffset;
         public float SmokeDensity = 1f;
 
         private ParticleSystem _exhale;
@@ -40,7 +41,7 @@ namespace CigarettesWithBuffs
 
         private void Apply()
         {
-            CigaretteModel.PlaceInMouth(transform, Tip);
+            CigaretteModel.PlaceInMouth(transform, Tip, GlowOffset);
             Transform equipped = transform.Find("equiped");
             if (equipped == null) return;
             SetRate(equipped.Find(SmokeEffects.Trail), SmokeEffects.TrailRate * SmokeDensity * ModConfig.SmokeAmount.Value);

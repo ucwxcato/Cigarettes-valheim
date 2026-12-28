@@ -60,13 +60,19 @@ namespace CigarettesWithBuffs
             CigaretteModel.Build(prefab, cig, headless);
 
             Sprite icon = headless ? null : LoadIcon(cig.Icon);
-            SE_Cigarette effect = CreateEffect(cig, icon);
-            ItemManager.Instance.AddStatusEffect(new CustomStatusEffect(effect, false));
+            SE_Cigarette effect = null;
+            if (cig.Burns)
+            {
+                effect = CreateEffect(cig, icon);
+                ItemManager.Instance.AddStatusEffect(new CustomStatusEffect(effect, false));
+            }
             SetUpItem(prefab.GetComponent<ItemDrop>().m_itemData, cig, effect, icon);
             if (!ItemManager.Instance.AddItem(new CustomItem(prefab, false)))
             {
                 throw new InvalidOperationException("Jotunn rejected the item.");
             }
+
+            if (!cig.IsCrafted) return new Registered { Definition = cig, Effect = effect };
 
             var recipeConfig = new RecipeConfig
             {
@@ -102,13 +108,13 @@ namespace CigarettesWithBuffs
             shared.m_equipStatusEffect = effect;
             shared.m_maxAdrenaline = 0f;
             shared.m_fullAdrenalineSE = null;
-            shared.m_useDurability = true;
+            shared.m_useDurability = cig.Burns;
             shared.m_maxDurability = Burn.FullDurability;
             shared.m_durabilityPerLevel = 0f;
             shared.m_canBeReparied = false;
-            shared.m_destroyBroken = true;
+            shared.m_destroyBroken = !cig.IsPipe;
             // The rate comes from the live setting. See BurnPatch.
-            shared.m_durabilityDrain = Burn.DrainPerSecond(cig.BurnSeconds.Value);
+            shared.m_durabilityDrain = cig.Burns ? Burn.DrainPerSecond(cig.BurnSeconds.Value) : 0f;
             item.m_durability = Burn.FullDurability;
             item.m_stack = 1;
         }
@@ -165,7 +171,8 @@ namespace CigarettesWithBuffs
         {
             foreach (Registered item in Items)
             {
-                item.Effect.ReadSettings();
+                item.Effect?.ReadSettings();
+                if (item.Recipe == null) continue;
 
                 var requirements = new List<Piece.Requirement>();
                 foreach (KeyValuePair<string, int> ingredient in Ingredients(item.Definition))
