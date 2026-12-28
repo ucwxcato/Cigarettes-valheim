@@ -13,6 +13,6 @@
     <Reference Include="Jotunn" HintPath="$(LibDir)Jotunn.dll" Private="false" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Assets\*" LogicalName="Cigarettes.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\*" LogicalName="CigarettesWithBuffs.Assets.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

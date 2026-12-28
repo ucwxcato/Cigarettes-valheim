@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 
-namespace Cigarettes.Patches
+namespace CigarettesWithBuffs.Patches
 {
     // A game without this mod can't read cigs. If its player changes a chest or tombstone that holds one, the
     // game saves it back without the cig. So cigs never go into containers, and stay with the player on death.

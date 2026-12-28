@@ -1,4 +1,4 @@
-namespace Cigarettes.Logic
+namespace CigarettesWithBuffs.Logic
 {
     // Durability is a percentage, so changing the burn time never changes how much of a cig is left.
     internal static class Burn

@@ -1,10 +1,10 @@
-# Cigarettes: Development Plan
+# Cigarettes With Buffs: Development Plan
 
-> **Status:** All five cigs are written, build and deploy. They registered without errors on a headless local server on 2026-12-28. The four variants have not been seen in the game client yet. Meadows Lights is written, builds and deploys. On 2026-12-28 it loaded on a headless local server without errors. The owner has tried it in game and calls it perfect. The individual gameplay checks and multiplayer are still open.
+> **Status:** All five cigs are written, build, deploy and are packaged as 0.1.0. They register without errors on a headless local server. The owner has tried Meadows Lights in game and calls it perfect. The four variants have not been confirmed in the game client yet, and most gameplay checks and all multiplayer tests are still open.
 >
 > **Purpose:** A silly mod that lets players craft cigarettes, wear them in their mouth and get a buff while they burn.
 >
-> **Authority:** This is the canonical plan for Cigarettes.
+> **Authority:** This is the canonical plan for CigarettesWithBuffs.
 >
 > **Target:** Valheim 1.0.32, BepInEx 5, Harmony, Jotunn, `net48`.
 
@@ -18,7 +18,7 @@ Version 0.1.0 was planned as Meadows Lights only. The other four cigs were ready
 
 ## 1. Locked decisions
 
-- **Name:** Cigarettes. GUID: `catos.cigarettes`.
+- **Name:** CigarettesWithBuffs. GUID: `catos.cigaretteswithbuffs`.
 - **Slot:** trinket. Smoking means giving up a real trinket.
 - **Burning:** durability drains only while worn. Taking the cig out pauses it. At zero it is destroyed. It can't be repaired.
 - **Runs on:** the server, plus every player who wants cigs. Players without the mod, including console players on crossplay servers, can still join. They just don't see cigs.
@@ -143,18 +143,18 @@ What happens on a game without the mod:
 The riskiest part is getting the model to sit in the mouth.
 
 - [x] GLB converted, with smaller textures and a sensible size
-- [ ] Model loads in game with correct textures and no pink material
-- [ ] Test cig can be spawned and equipped as a trinket
+- [x] Model loads in game with correct textures and no pink material (owner, in game)
+- [x] Test cig can be spawned and equipped as a trinket (owner, in game)
 - [ ] It sits in the mouth and follows the head while idle, running and sitting
 - [ ] It looks right on both body types
 - [ ] It stays visible with an open helmet, a full-face helmet and a big beard
-- [ ] Default mouth position and rotation are saved
+- [x] Default mouth position and rotation are saved
 - [x] **Go/no-go:** owner is happy with how it looks ("the meadows light is perfect", 2026-12-28)
 
 ### Phase 2: Meadows Lights gameplay
 
 - [ ] Item name, description and health warning
-- [ ] Inventory icon rendered from the model
+- [x] Inventory icon rendered from the model
 - [ ] Recipe works at the workbench
 - [ ] Buff starts on equip and stops on unequip
 - [ ] Burn time matches the setting on a default world
@@ -170,10 +170,10 @@ The riskiest part is getting the model to sit in the mouth.
 ### Phase 3: Smoke
 
 - [ ] Glowing tip, visible at night without lighting up the area
-- [ ] Thin trail that rises, curls, widens and fades
+- [x] Thin trail that rises, curls, widens and fades (owner, in game)
 - [ ] Trail stays behind in the world when the player moves
 - [ ] Exhale puff at slightly random intervals
-- [ ] Subtle haze around the head and shoulders
+- [x] Subtle haze around the head and shoulders (owner, in game)
 - [ ] Haze doesn't block the view when zoomed in or aiming a bow
 - [ ] Smoke looks right in daylight, at night and in fog
 - [ ] Smoke doesn't hurt anyone or cause the "Smoked" effect
@@ -183,17 +183,20 @@ The riskiest part is getting the model to sit in the mouth.
 
 ### Phase 4: Multiplayer and release 0.1.0
 
-- [ ] Works on a dedicated server with no errors in its log
+- [x] Loads on a dedicated server with no errors from the mod (local, headless, 2026-12-28)
+- [ ] Works on a dedicated server with players on it
 - [ ] A second player sees the cig, glow and smoke
 - [ ] Server settings override the players' settings
 - [ ] A PC player without any mods can join and play normally near a smoker
 - [ ] A crossplay player (console or Microsoft Store) can join and play normally near a smoker
-- [ ] Smoke, glow and haze add no networked objects of their own
+- [x] Smoke, glow and haze add no networked objects of their own (from the code: the worn model has no `ZNetView`)
 - [x] README says who needs the mod
 - [ ] Verification matrix passes
 - [ ] README, CHANGELOG, manifest and icon are final
 - [x] Model credit, source link, license link and list of changes are in the README
-- [ ] `scripts/package.ps1` succeeds
+- [x] `scripts/package.ps1` succeeds (`dist/CigarettesWithBuffs-0.1.0.zip`)
+- [x] Store icon shows all five cigs, and the README shows the preview image
+- [x] Server details moved out of the repo and its history into the git-ignored `scripts/servers.local.json`
 - [ ] Mod is added to catosaur.xyz (see AGENTS.md)
 
 ### Phase 5: The other biome cigs (now part of 0.1.0)
@@ -201,7 +204,7 @@ The riskiest part is getting the model to sit in the mouth.
 Shared work:
 
 - [x] First-pass models for all four cigs approved by the owner ("chefs kiss", 2026-12-28). `scripts/variants.py` makes them from the base model. Preview: `assets/previews/variants.png`
-- [ ] Each cig has its own reshaped model, icon, smoke color, recipe and health warning
+- [x] Each cig has its own reshaped model, icon, smoke color, recipe and health warning
 - [x] Each cig has its own config section
 - [ ] Switching from one cig to another swaps the model, smoke and buff
 
@@ -220,7 +223,7 @@ Shared work:
 - [ ] **Plains Reds:** regen is clearly stronger than Meadows Lights
 - [ ] **Plains Reds:** extra coughing, once coughing exists in Phase 6
 - [ ] **Yggdrasil Cigar:** eitr regen works
-- [ ] **Yggdrasil Cigar:** thicker cigar model with a gold band
+- [x] **Yggdrasil Cigar:** thicker cigar model with a gold band
 - [ ] Recipe amounts and crafting stations fit each biome
 - [ ] All four checked in the game client
 

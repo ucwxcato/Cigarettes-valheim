@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using Cigarettes.Logic;
+using CigarettesWithBuffs.Logic;
 using Jotunn.Configs;
 using Jotunn.Entities;
 using Jotunn.Managers;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     // Registers the items, recipes and status effects, and keeps them in step with the settings.
     internal static class CigaretteItems

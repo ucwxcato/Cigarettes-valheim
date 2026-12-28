@@ -2,7 +2,7 @@ using Jotunn.Managers;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     // Builds the smoke and glow. All of it is local decoration: nothing here is networked or can hurt anyone.
     internal static class SmokeEffects

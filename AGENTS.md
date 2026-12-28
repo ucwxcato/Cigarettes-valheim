@@ -1,4 +1,4 @@
-# Cigarettes development
+# CigarettesWithBuffs development
 
 Adds craftable cigarettes that are worn as trinkets, show in the player's mouth and give a buff while they burn. Required on the server, optional for players.
 
@@ -13,7 +13,7 @@ Adds craftable cigarettes that are worn as trinkets, show in the player's mouth 
 - Only touch this mod's own folder in the profile and on the servers. Never change other plugins or their configs.
 - Never mutate a shared Unity material or prefab asset.
 - Game APIs on the main thread only.
-- Keep pure logic in `src/Cigarettes/Logic/`, without game or Unity types, so the tests can compile it.
+- Keep pure logic in `src/CigarettesWithBuffs/Logic/`, without game or Unity types, so the tests can compile it.
 - Never commit DLLs, decompiled game code, logs, worlds, passwords or tokens.
 - Players without the mod must be able to join and play normally. Smoke and glow stay local: no networked objects.
 - Cigs must never end up in a container or tombstone. A game without the mod deletes them from there. See section 4 of the plan.
@@ -24,8 +24,8 @@ Adds craftable cigarettes that are worn as trinkets, show in the player's mouth 
 
 ```text
 Directory.Build.props     version, target framework, shared build settings
-src/Cigarettes/          the plugin: Plugin.cs (entry), ModConfig.cs (settings), Logic/ (testable code)
-tests/Cigarettes.Tests/  console tests for Logic/
+src/CigarettesWithBuffs/          the plugin: Plugin.cs (entry), ModConfig.cs (settings), Logic/ (testable code)
+tests/CigarettesWithBuffs.Tests/  console tests for Logic/
 scripts/                  build, deploy, package, setup-references, convert-model.py and variants.py (GLB to embedded files), render-icons.py
 thunderstore/             manifest.json and icon.png (256x256)
 README.md, CHANGELOG.md   shipped in the Thunderstore package
@@ -49,7 +49,7 @@ lib/                      reference DLLs, git-ignored
 .\scripts\build.ps1               # build, then deploy to the Gale profile
 .\scripts\build.ps1 -Servers      # also upload to test1 and test2
 .\scripts\package.ps1             # build, then create the zip in dist/
-dotnet run --project tests\Cigarettes.Tests -c Release
+dotnet run --project tests\CigarettesWithBuffs.Tests -c Release
 ```
 
 For a release, set the same version in `Directory.Build.props`, `Plugin.cs` and `thunderstore/manifest.json`, and update `CHANGELOG.md`.

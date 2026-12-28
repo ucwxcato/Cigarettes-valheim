@@ -1,7 +1,7 @@
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     // Everything that makes one cig different from another.
     internal sealed class CigaretteDefinition

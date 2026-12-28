@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Cigarettes.Logic
+namespace CigarettesWithBuffs.Logic
 {
     // Parses recipe settings such as "Dandelion:2,Resin:1".
     internal static class RecipeText

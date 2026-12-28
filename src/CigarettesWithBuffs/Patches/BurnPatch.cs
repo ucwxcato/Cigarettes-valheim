@@ -1,7 +1,7 @@
-using Cigarettes.Logic;
+using CigarettesWithBuffs.Logic;
 using HarmonyLib;
 
-namespace Cigarettes.Patches
+namespace CigarettesWithBuffs.Patches
 {
     // Burns a worn cig at the server's rate, and replaces the "broke" message when it is finished.
     [HarmonyPatch(typeof(Humanoid), "DrainEquipedItemDurability")]

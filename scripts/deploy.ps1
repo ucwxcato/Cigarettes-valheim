@@ -7,7 +7,7 @@ param(
     [switch]$Servers
 )
 $ErrorActionPreference = 'Stop'
-$mod = 'Cigarettes'
+$mod = 'CigarettesWithBuffs'
 $hash = (Get-FileHash $DllPath -Algorithm SHA256).Hash.ToLower()
 $failed = @()
 

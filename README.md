@@ -1,4 +1,4 @@
-# Cigarettes
+# Cigarettes With Buffs
 
 ![The five cigs up close and in a viking's mouth: Meadows Lights, Swamp Menthols, Frost Menthols, Plains Reds and the Yggdrasil Cigar](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/previews/variants.png)
 
@@ -12,7 +12,7 @@ Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while 
 1. Install with Gale or another Thunderstore mod manager. BepInEx and Jotunn install with it.
 2. Start Valheim.
 
-To install by hand, install BepInExPack and Jotunn, then put `Cigarettes.dll` in `BepInEx/plugins/Cigarettes/`.
+To install by hand, install BepInExPack and Jotunn, then put `CigarettesWithBuffs.dll` in `BepInEx/plugins/CigarettesWithBuffs/`.
 
 ## Use
 
@@ -30,7 +30,7 @@ Cigs can't be repaired, and they can't go in chests, carts or ships. You keep th
 
 ## Settings
 
-The config file is `BepInEx/config/catos.cigarettes.cfg`. It appears after the first start.
+The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears after the first start.
 
 | Setting | Default | What it does |
 |---|---|---|

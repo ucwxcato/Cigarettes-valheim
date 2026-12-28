@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Cigarettes.Logic;
+using CigarettesWithBuffs.Logic;
 
 internal static class Program
 {

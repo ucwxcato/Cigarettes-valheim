@@ -4,6 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Pure logic only. Files in Logic/ must not use game or Unity types. -->
-    <Compile Include="..\..\src\Cigarettes\Logic\**\*.cs" LinkBase="Logic" />
+    <Compile Include="..\..\src\CigarettesWithBuffs\Logic\**\*.cs" LinkBase="Logic" />
   </ItemGroup>
 </Project>

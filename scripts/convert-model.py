@@ -15,7 +15,7 @@ from PIL import Image
 import variants
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "src" / "Cigarettes" / "Assets"
+OUT = ROOT / "src" / "CigarettesWithBuffs" / "Assets"
 
 
 def load():

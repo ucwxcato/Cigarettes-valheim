@@ -4,7 +4,7 @@ using HarmonyLib;
 using Jotunn.Managers;
 using Jotunn.Utils;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     [BepInDependency(Jotunn.Main.ModGuid)]
@@ -12,8 +12,8 @@ namespace Cigarettes
     [NetworkCompatibility(CompatibilityLevel.ServerMustHaveMod, VersionStrictness.Minor)]
     public sealed class Plugin : BaseUnityPlugin
     {
-        public const string PluginGuid = "catos.cigarettes";
-        public const string PluginName = "Cigarettes";
+        public const string PluginGuid = "catos.cigaretteswithbuffs";
+        public const string PluginName = "Cigarettes With Buffs";
         public const string PluginVersion = "0.1.0";
 
         internal static ManualLogSource Log { get; private set; }

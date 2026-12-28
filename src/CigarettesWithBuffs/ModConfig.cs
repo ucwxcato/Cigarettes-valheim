@@ -2,7 +2,7 @@ using System;
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     internal static class ModConfig
     {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     // Sits on the copy of the model in a player's mouth. Runs on every client that can see the player.
     internal sealed class WornCigarette : MonoBehaviour

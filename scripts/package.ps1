@@ -1,4 +1,4 @@
-# Builds (and deploys, like every build), then creates dist/Cigarettes-<version>.zip for Thunderstore.
+# Builds (and deploys, like every build), then creates dist/CigarettesWithBuffs-<version>.zip for Thunderstore.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 
@@ -17,9 +17,9 @@ if ($size -ne '256x256') { throw "icon.png must be 256x256, not $size" }
 
 # 2. Build, then check that all three version numbers match.
 & (Join-Path $PSScriptRoot 'build.ps1')
-$dll = Join-Path $root 'src\Cigarettes\bin\Release\Cigarettes.dll'
+$dll = Join-Path $root 'src\CigarettesWithBuffs\bin\Release\CigarettesWithBuffs.dll'
 $version = $manifest.version_number
-$source = Get-Content (Join-Path $root 'src\Cigarettes\Plugin.cs') -Raw
+$source = Get-Content (Join-Path $root 'src\CigarettesWithBuffs\Plugin.cs') -Raw
 $built = (Get-Item $dll).VersionInfo.FileVersion
 if ($source -notmatch "PluginVersion = `"$([regex]::Escape($version))`"" -or $built -ne "$version.0") {
     throw "Versions differ: manifest $version, DLL $built. Check Directory.Build.props, Plugin.cs and manifest.json."
@@ -29,6 +29,6 @@ if ($source -notmatch "PluginVersion = `"$([regex]::Escape($version))`"" -or $bu
 $files = @($dll) + ('README.md', 'CHANGELOG.md', 'thunderstore\manifest.json', 'thunderstore\icon.png' | ForEach-Object { Join-Path $root $_ })
 $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
-$zip = Join-Path $dist "Cigarettes-$version.zip"
+$zip = Join-Path $dist "CigarettesWithBuffs-$version.zip"
 Compress-Archive -LiteralPath $files -DestinationPath $zip -Force
 Write-Host "Packaged $zip"

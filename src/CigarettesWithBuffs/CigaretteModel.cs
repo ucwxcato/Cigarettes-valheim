@@ -5,7 +5,7 @@ using Jotunn.Utils;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Cigarettes
+namespace CigarettesWithBuffs
 {
     // Loads the embedded mesh and textures, and builds the worn and dropped models.
     internal static class CigaretteModel
@@ -192,7 +192,7 @@ namespace Cigarettes
 
         private static byte[] ReadAsset(string name)
         {
-            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Cigarettes.Assets." + name))
+            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CigarettesWithBuffs.Assets." + name))
             {
                 if (stream == null) throw new FileNotFoundException("Embedded file not found: " + name);
                 using (var memory = new MemoryStream())

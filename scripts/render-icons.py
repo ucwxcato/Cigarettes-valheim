@@ -1,7 +1,7 @@
 """Renders the variants' inventory icons from the converted models. Run from the project root after convert-model.py."""
 import struct,numpy as np
 from PIL import Image
-A='src/Cigarettes/Assets/'
+A='src/CigarettesWithBuffs/Assets/'
 def load(n):
     b=open(A+n+'.bin','rb').read();nv,ni=struct.unpack('<ii',b[:8]);f=np.frombuffer(b,'<f4',nv*8,8)
     return f[:nv*3].reshape(-1,3),f[nv*3:nv*6].reshape(-1,3),f[nv*6:].reshape(-1,2),np.frombuffer(b,'<u2',ni,8+nv*32).reshape(-1,3),*[np.asarray(Image.open(A+n+s).convert('RGB')).astype(float) for s in('_base.png','_emissive.png')]
