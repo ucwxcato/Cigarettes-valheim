@@ -83,4 +83,4 @@ The world's durability setting also changes the burn time.
 
 ## Credits
 
-The cigarette model is based on ["Cigarette - daily3D"](https://sketchfab.com/3d-models/cigarette-daily3d-eff40b1550e0466a9c3273a519139143) by [RomanMaksy](https://sketchfab.com/RomanMaksy), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Changes: converted to another format, rescaled, reshaped and repainted for the variants, textures reduced, and normal and roughness maps removed. The icons are renders of the same model.
+The cigarette model is based on ["Cigarette - daily3D"](https://sketchfab.com/3d-models/cigarette-daily3d-eff40b1550e0466a9c3273a519139143) by [RomanMaksy](https://sketchfab.com/RomanMaksy), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Changes: converted to another format, rescaled, reshaped and repainted for the variants, textures reduced, and normal and roughness maps removed. The inventory icons are renders of the same model.
