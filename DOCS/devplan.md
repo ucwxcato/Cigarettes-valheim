@@ -45,8 +45,7 @@ Version 0.1.0 was planned as Meadows Lights only. The other four cigs were ready
 
 ### Out of scope for 0.1.0
 
-- Packs, coughing, cravings, smoke breaks, butts and custom sounds.
-- A cig that gets visibly shorter as it burns.
+- Packs, cravings, smoke breaks, butts and custom sounds.
 
 ## 3. Player experience
 
@@ -72,6 +71,8 @@ Read from the decompiled 1.0.32 client. Re-check them after each game update.
 - `VisEquipment.AttachArmor` handles the trinket model. It copies each prefab child named `attach_<joint>` onto that joint and resets its local position and rotation. The mouth offset must therefore be on a child *inside* it.
 - `EnableEquippedEffects` switches on a direct child named `equiped` (the game's spelling). Smoke and glow placed there run only while worn.
 - `Humanoid.EquipItem` refuses to equip while swimming.
+- `EnvMan.UpdateWind` turns the wind to the ship's forward direction while `Ship.IsWindControllActive()` is true. That needs one player aboard with the `SailingPower` status attribute. `SEMan` stores attributes in the player's ZDO, so it also works when the player steering doesn't have the mod. Near the edge of the world the game ignores it.
+- `ItemData.m_customData` is saved with the item, so it can hold what a pipe is filled with.
 
 What happens on a game without the mod:
 
@@ -223,7 +224,6 @@ Shared work:
 - [x] **Frost Menthols:** decided that it also prevents Freezing. Frost resistance does this by itself (`Player.UpdateEnvStatusEffects`)
 - [ ] **Frost Menthols:** no Cold or Freezing while smoking in the Mountains
 - [ ] **Plains Reds:** regen is clearly stronger than Meadows Lights
-- [ ] **Plains Reds:** extra coughing, once coughing exists in Phase 6
 - [ ] **Yggdrasil Cigar:** eitr regen works
 - [x] **Yggdrasil Cigar:** thicker cigar model with a gold band
 - [ ] Recipe amounts and crafting stations fit each biome
@@ -232,17 +232,44 @@ Shared work:
 ### Phase 6: Silly features (0.2.0)
 
 - [ ] **Packs:** follow the same container and death rules as cigs. A stackable item that gives one cig when used, with a check for inventory space
-- [ ] **Coughing:** small random chance, with a sound, and it alerts nearby mobs
 - [ ] **Cravings:** mild stamina regen penalty after heavy smoking, cleared by smoking or sleeping, can be turned off
 - [ ] **Smoke breaks:** stronger buff when sitting by a fire with another smoker
+
+More cigs:
+
+| Cig | Biome | Made with (proposed) | Effect | Smoke |
+|---|---|---|---|---|
+| Blueberry Blunt | Black Forest | Blueberries, Dandelion | Faster health regen | Blue-violet |
+| Salty Seadog | Ocean | Chitin, Dandelion | Wind stays behind the ship you are on | Sea-grey |
+| Ashen Cheroot | Ashlands | Fiddlehead, Dandelion | Fire resistance | Dark, with embers falling off the tip |
+| Deep North cig (name open) | Deep North | An ingredient from that biome (open) | Open | Open |
+
+- [ ] Models, icons, recipes, health warnings and config sections for all four
+- [ ] **Salty Seadog:** uses the game's own `SailingPower` attribute, so no wind patch is needed
+- [ ] **Salty Seadog:** wind follows the ship while the cig burns, and returns to normal when it is out
+- [ ] **Salty Seadog:** works as a passenger, including when the player steering doesn't have the mod
+- [ ] **Deep North cig:** name, ingredient and effect decided
+
+Refillable pipe (design proposed, not approved yet):
+
+- Model: `assets/glb/pipe1.glb`, "Wooden Tobacco Pipe" by Global Digital Heritage and GDH-Afrika, CC BY 4.0. The README must credit it when it ships.
+- It is a trinket like the cigs, but it is never used up. When the bowl is empty it goes out and stays in the inventory.
+- To refill it, drag a herb onto it in the inventory. The herb decides the buff and smoke color.
+- Filling a bowl that isn't empty throws away what was left.
+- It follows the same container and death rules as cigs. It can't be repaired, because that would be a free refill.
+
+- [ ] Refill method, herbs and buffs approved by the owner
+- [ ] Model reduced from 100,000 triangles to a few thousand, with the normal map or baked detail compared in game
+- [ ] Sits in the mouth by the stem, and smoke rises from the bowl
+- [ ] Filling, burning, going out and refilling work, and the herb and remaining burn survive a relog
+- [ ] Other players with the mod see the right smoke color
+
 - [ ] 0.2.0 tested and released
 
 ### Ideas, not committed
 
 - Flicking the butt when a cig is finished
-- The cig gets shorter as it burns
 - Rain or swimming puts it out
-- Blobs explode when you smoke near them, and tar sets you on fire
 - Haldor sells imported packs
 - Hookah, ashtray and smoke ring emote
 
