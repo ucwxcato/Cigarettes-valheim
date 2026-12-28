@@ -4,6 +4,38 @@
 
 Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while it burns. Five kinds, from a humble dandelion roll-up to a glowing Yggdrasil cigar.
 
+## The cigs
+
+### Meadows Lights
+
+![A bearded viking with a white cigarette in their mouth, smoke rising from the lit tip](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/meadowslights.png)
+
+Hand-rolled dandelion, smooth and mild. **+25% stamina regen** for 5 minutes.
+
+### Swamp Menthols
+
+![A viking glowing green, with a crooked green cigarette in their mouth](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/swampcig.png)
+
+Rolled in guck and a bit crooked. **-50% poison damage** for 5 minutes, and you glow green.
+
+### Frost Menthols
+
+![A viking in the dark with an icy white cigarette and a glowing blue tip](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/frostcig.png)
+
+Covered in tiny icicles. **-50% frost damage** for 5 minutes, and it keeps off the cold in the Mountains.
+
+### Plains Reds
+
+![A viking by the water with a thick cigarette with a red filter](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/plainscig.png)
+
+Thicker, with heavier smoke. **+60% stamina regen** for 5 minutes.
+
+### Yggdrasil Cigar
+
+![A viking with a fat brown cigar with a gold band and a golden tip](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/yggdrasilcigar.png)
+
+A fat cigar with glowing runes, golden smoke and sparkles. **+50% eitr regen** for 10 minutes.
+
 ## Install
 
 - **Server or host:** required.
@@ -14,13 +46,13 @@ Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while 
 
 To install by hand, install BepInExPack and Jotunn, then put `CigarettesWithBuffs.dll` in `BepInEx/plugins/CigarettesWithBuffs/`.
 
-## Use
+## Crafting and use
 
 | Cig | Ingredients | Made at | Effect | Burns for |
 |---|---|---|---|---|
 | Meadows Lights | 2 Dandelion, 1 Resin | Workbench 1 | +25% stamina regen | 5 min |
-| Swamp Menthols | 1 Guck, 2 Dandelion | Workbench 2 | Resistant to poison, and you glow green | 5 min |
-| Frost Menthols | 1 Freeze gland, 2 Dandelion | Workbench 3 | Resistant to frost, and keeps off the cold | 5 min |
+| Swamp Menthols | 1 Guck, 2 Dandelion | Workbench 2 | -50% poison damage, and you glow green | 5 min |
+| Frost Menthols | 1 Freeze gland, 2 Dandelion | Workbench 3 | -50% frost damage, and keeps off the cold | 5 min |
 | Plains Reds | 3 Cloudberries, 2 Dandelion | Workbench 4 | +60% stamina regen | 5 min |
 | Yggdrasil Cigar | 3 Sap, 4 Dandelion | Galdr table | +50% eitr regen | 10 min |
 
@@ -37,11 +69,15 @@ The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears af
 | `General` / `Enabled` | `true` | Turns the mod on or off. Needs a restart |
 | Each cig / `Recipe` | see above | Ingredients. The server decides |
 | Each cig / `BurnSeconds` | `300`, cigar `600` | Burn time while worn. The server decides |
-| `Meadows Lights`, `Plains Reds` / `StaminaRegenBonus` | `0.25`, `0.6` | Extra stamina regen. The server decides |
-| `Yggdrasil Cigar` / `EitrRegenBonus` | `0.5` | Extra eitr regen. The server decides |
+| `Meadows Lights`, `Plains Reds` / `StaminaRegenPercent` | `25`, `60` | Extra stamina regen in percent. The server decides |
+| `Swamp Menthols` / `PoisonResistancePercent` | `50` | How much less poison damage you take. The server decides |
+| `Frost Menthols` / `FrostResistancePercent` | `50` | How much less frost damage you take. The server decides |
+| `Yggdrasil Cigar` / `EitrRegenPercent` | `50` | Extra eitr regen in percent. The server decides |
 | `Visuals` / `SmokeAmount` | `1` | Smoke trail and exhaled puffs on your screen. 0 turns them off |
 | `Visuals` / `HazeAmount` | `1` | Faint haze around smokers on your screen. 0 turns it off |
 | `Visuals` / `MouthOffset`, `MouthRotation` | | Position and angle of the cig on your screen |
+
+Resistances don't stack with meads or armor: the strongest one counts.
 
 The world's durability setting also changes the burn time.
 

@@ -25,17 +25,22 @@ namespace CigarettesWithBuffs
                     Synced("Ingredients, written as ItemName:Amount and separated by commas."));
                 cig.BurnSeconds = config.Bind(cig.DisplayName, "BurnSeconds", cig.DefaultBurnSeconds,
                     Synced("How long one cig burns while worn, in seconds.", new AcceptableValueRange<float>(10f, 7200f)));
-                if (cig.DefaultStaminaRegenBonus > 0f)
+                if (cig.DefaultStaminaRegenPercent > 0f)
                 {
-                    cig.StaminaRegenBonus = config.Bind(cig.DisplayName, "StaminaRegenBonus", cig.DefaultStaminaRegenBonus,
-                        Synced("Extra stamina regeneration while smoking. 0.25 means +25%.", new AcceptableValueRange<float>(0f, 5f)));
-                    cig.StaminaRegenBonus.SettingChanged += OnGameplayChanged;
+                    cig.StaminaRegenPercent = Percent(config, cig, "StaminaRegenPercent", cig.DefaultStaminaRegenPercent, 500f,
+                        "Extra stamina regeneration while smoking, in percent. 25 means +25%.");
                 }
-                if (cig.DefaultEitrRegenBonus > 0f)
+                if (cig.DefaultEitrRegenPercent > 0f)
                 {
-                    cig.EitrRegenBonus = config.Bind(cig.DisplayName, "EitrRegenBonus", cig.DefaultEitrRegenBonus,
-                        Synced("Extra eitr regeneration while smoking. 0.5 means +50%.", new AcceptableValueRange<float>(0f, 5f)));
-                    cig.EitrRegenBonus.SettingChanged += OnGameplayChanged;
+                    cig.EitrRegenPercent = Percent(config, cig, "EitrRegenPercent", cig.DefaultEitrRegenPercent, 500f,
+                        "Extra eitr regeneration while smoking, in percent. 50 means +50%.");
+                }
+                if (cig.DefaultResistancePercent > 0f)
+                {
+                    cig.ResistancePercent = Percent(config, cig, cig.Resists + "ResistancePercent", cig.DefaultResistancePercent, 100f,
+                        "How much less " + cig.Resists.ToString().ToLowerInvariant() + " damage you take while smoking, in percent. 100 means none at all." +
+                        (cig.Resists == HitData.DamageType.Frost ? " The cig keeps off Cold and Freezing at any value." : "") +
+                        " Doesn't stack with other resistances: the strongest one counts.");
                 }
                 cig.Recipe.SettingChanged += OnGameplayChanged;
                 cig.BurnSeconds.SettingChanged += OnGameplayChanged;
@@ -54,6 +59,13 @@ namespace CigarettesWithBuffs
             HazeAmount.SettingChanged += OnVisualsChanged;
             MouthOffset.SettingChanged += OnVisualsChanged;
             MouthRotation.SettingChanged += OnVisualsChanged;
+        }
+
+        private static ConfigEntry<float> Percent(ConfigFile config, CigaretteDefinition cig, string key, float value, float max, string text)
+        {
+            ConfigEntry<float> entry = config.Bind(cig.DisplayName, key, value, Synced(text, new AcceptableValueRange<float>(0f, max)));
+            entry.SettingChanged += OnGameplayChanged;
+            return entry;
         }
 
         // Jotunn sends admin-only settings from the server to players who have the mod.

@@ -40,6 +40,9 @@ namespace CigarettesWithBuffs
         {
             var localization = LocalizationManager.Instance.GetLocalization();
             localization.AddTranslation("English", "$cigarettes_finished", "You finished your $1");
+            localization.AddTranslation("English", "$cigarettes_poisondamage", "Poison damage");
+            localization.AddTranslation("English", "$cigarettes_frostdamage", "Frost damage");
+            localization.AddTranslation("English", "$cigarettes_warm", "Keeps off the cold");
             localization.AddTranslation("English", "$cigarettes_nocontainer", "Cigs stay in your pocket. They would get stale in there.");
         }
 

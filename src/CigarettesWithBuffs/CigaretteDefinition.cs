@@ -14,9 +14,10 @@ namespace CigarettesWithBuffs
         internal int StationLevel = 1;
         internal string HealthWarning;
         internal float DefaultBurnSeconds;
-        internal float DefaultStaminaRegenBonus;
-        internal float DefaultEitrRegenBonus;
+        internal float DefaultStaminaRegenPercent;
+        internal float DefaultEitrRegenPercent;
         internal HitData.DamageType Resists;
+        internal float DefaultResistancePercent;
 
         // Looks. Model is the name of the embedded files, made by scripts/convert-model.py.
         internal string Model;
@@ -34,8 +35,9 @@ namespace CigarettesWithBuffs
         internal ConfigEntry<string> Recipe;
         internal ConfigEntry<float> BurnSeconds;
         // Null for cigs that don't have the bonus.
-        internal ConfigEntry<float> StaminaRegenBonus;
-        internal ConfigEntry<float> EitrRegenBonus;
+        internal ConfigEntry<float> StaminaRegenPercent;
+        internal ConfigEntry<float> EitrRegenPercent;
+        internal ConfigEntry<float> ResistancePercent;
 
         internal string NameToken => "$item_" + PrefabName.ToLowerInvariant();
         internal string DescriptionToken => NameToken + "_desc";
@@ -49,7 +51,7 @@ namespace CigarettesWithBuffs
             DefaultRecipe = "Dandelion:2,Resin:1",
             Station = "piece_workbench",
             DefaultBurnSeconds = 300f,
-            DefaultStaminaRegenBonus = 0.25f,
+            DefaultStaminaRegenPercent = 25f,
             HealthWarning = "Odin's Surgeon General warns: may cause Valhalla.",
             Model = "cig",
             Icon = "icon.png",
@@ -67,6 +69,7 @@ namespace CigarettesWithBuffs
             StationLevel = 2,
             DefaultBurnSeconds = 300f,
             Resists = HitData.DamageType.Poison,
+            DefaultResistancePercent = 50f,
             HealthWarning = "Warning: glowing is not a sign of good health.",
             Model = "cig_swamp",
             Icon = "icon_swamp.png",
@@ -85,6 +88,7 @@ namespace CigarettesWithBuffs
             StationLevel = 3,
             DefaultBurnSeconds = 300f,
             Resists = HitData.DamageType.Frost,
+            DefaultResistancePercent = 50f,
             HealthWarning = "Warning: do not lick.",
             Model = "cig_frost",
             Icon = "icon_frost.png",
@@ -101,7 +105,7 @@ namespace CigarettesWithBuffs
             Station = "piece_workbench",
             StationLevel = 4,
             DefaultBurnSeconds = 300f,
-            DefaultStaminaRegenBonus = 0.6f,
+            DefaultStaminaRegenPercent = 60f,
             HealthWarning = "Warning: deathsquitoes are still worse for you. Barely.",
             Model = "cig_plains",
             Icon = "icon_plains.png",
@@ -118,7 +122,7 @@ namespace CigarettesWithBuffs
             DefaultRecipe = "Sap:3,Dandelion:4",
             Station = "piece_magetable",
             DefaultBurnSeconds = 600f,
-            DefaultEitrRegenBonus = 0.5f,
+            DefaultEitrRegenPercent = 50f,
             HealthWarning = "Warning: may cause long stories about the old days.",
             Model = "cig_yggdrasil",
             Icon = "icon_yggdrasil.png",

@@ -17,7 +17,7 @@ namespace CigarettesWithBuffs
         private sealed class Registered
         {
             internal CigaretteDefinition Definition;
-            internal SE_Stats Effect;
+            internal SE_Cigarette Effect;
             internal CustomRecipe Recipe;
         }
 
@@ -60,7 +60,7 @@ namespace CigarettesWithBuffs
             CigaretteModel.Build(prefab, cig, headless);
 
             Sprite icon = headless ? null : LoadIcon(cig.Icon);
-            SE_Stats effect = CreateEffect(cig, icon);
+            SE_Cigarette effect = CreateEffect(cig, icon);
             ItemManager.Instance.AddStatusEffect(new CustomStatusEffect(effect, false));
             SetUpItem(prefab.GetComponent<ItemDrop>().m_itemData, cig, effect, icon);
             if (!ItemManager.Instance.AddItem(new CustomItem(prefab, false)))
@@ -113,25 +113,15 @@ namespace CigarettesWithBuffs
             item.m_stack = 1;
         }
 
-        private static SE_Stats CreateEffect(CigaretteDefinition cig, Sprite icon)
+        private static SE_Cigarette CreateEffect(CigaretteDefinition cig, Sprite icon)
         {
-            var effect = ScriptableObject.CreateInstance<SE_Stats>();
+            var effect = ScriptableObject.CreateInstance<SE_Cigarette>();
             effect.name = cig.EffectName;
             effect.m_name = cig.NameToken;
             effect.m_icon = icon;
-            SetBonuses(effect, cig);
-            if (cig.Resists != 0)
-            {
-                // Frost resistance also prevents Cold and Freezing. See Player.UpdateEnvStatusEffects.
-                effect.m_mods.Add(new HitData.DamageModPair { m_type = cig.Resists, m_modifier = HitData.DamageModifier.Resistant });
-            }
+            effect.Definition = cig;
+            effect.ReadSettings();
             return effect;
-        }
-
-        private static void SetBonuses(SE_Stats effect, CigaretteDefinition cig)
-        {
-            effect.m_staminaRegenMultiplier = 1f + (cig.StaminaRegenBonus?.Value ?? 0f);
-            effect.m_eitrRegenMultiplier = 1f + (cig.EitrRegenBonus?.Value ?? 0f);
         }
 
         private static Sprite LoadIcon(string name)
@@ -171,12 +161,11 @@ namespace CigarettesWithBuffs
         }
 
         // Runs when a setting changes, including when the server's settings arrive.
-        // A cig that is already lit gets a new regen bonus the next time it is equipped.
         private static void ApplySettings()
         {
             foreach (Registered item in Items)
             {
-                SetBonuses(item.Effect, item.Definition);
+                item.Effect.ReadSettings();
 
                 var requirements = new List<Piece.Requirement>();
                 foreach (KeyValuePair<string, int> ingredient in Ingredients(item.Definition))
@@ -188,6 +177,13 @@ namespace CigarettesWithBuffs
                     });
                 }
                 item.Recipe.Recipe.m_resources = requirements.ToArray();
+            }
+
+            // The player has a copy of the effect, so a cig that is already lit needs updating too.
+            if (Player.m_localPlayer == null) return;
+            foreach (StatusEffect effect in Player.m_localPlayer.GetSEMan().GetStatusEffects())
+            {
+                if (effect is SE_Cigarette lit) lit.ReadSettings();
             }
         }
     }

@@ -1,6 +1,6 @@
 # Cigarettes With Buffs: Development Plan
 
-> **Status:** All five cigs are written, build, deploy and are packaged as 0.1.0. They register without errors on a headless local server. The owner has tried Meadows Lights in game and calls it perfect. The four variants have not been confirmed in the game client yet, and most gameplay checks and all multiplayer tests are still open.
+> **Status:** All five cigs are written, build, deploy and are packaged as 0.1.0. They register without errors on a headless local server. The owner has checked all five in game, after the rename, and calls them perfect. The specific gameplay checks below that are still unticked, and all multiplayer tests, are open.
 >
 > **Purpose:** A silly mod that lets players craft cigarettes, wear them in their mouth and get a buff while they burn.
 >
@@ -121,7 +121,7 @@ What happens on a game without the mod:
 | `General` | `Enabled` | `true` | Turns the mod on or off |
 | `Meadows Lights` | `Recipe` | `Dandelion:2,Resin:1` | Ingredients. Set by the server |
 | `Meadows Lights` | `BurnSeconds` | `300` | Burn time while worn. Set by the server |
-| `Meadows Lights` | `StaminaRegenBonus` | `0.25` | Extra stamina regen. Set by the server |
+| Each cig | `StaminaRegenPercent`, `EitrRegenPercent`, `PoisonResistancePercent` or `FrostResistancePercent` | 25 to 60 | Strength of that cig's buff in percent. Set by the server |
 | `Visuals` | `SmokeAmount` | `1.0` | Trail and exhale strength. 0 turns them off. Per player |
 | `Visuals` | `HazeAmount` | `1.0` | Haze strength. 0 turns it off. Per player |
 | `Visuals` | `MouthOffset`, `MouthRotation` | `(0.016, 0.046, 0.147)`, `(6, 14, 0)` | Position of the cig. Per player |
@@ -195,7 +195,7 @@ The riskiest part is getting the model to sit in the mouth.
 - [ ] README, CHANGELOG, manifest and icon are final
 - [x] Model credit, source link, license link and list of changes are in the README
 - [x] `scripts/package.ps1` succeeds (`dist/CigarettesWithBuffs-0.1.0.zip`)
-- [x] Store icon shows all five cigs, and the README shows the preview image
+- [x] Store icon shows all five cigs, and the README shows the preview image and an in-game screenshot of each cig
 - [x] Server details moved out of the repo and its history into the git-ignored `scripts/servers.local.json`
 - [ ] Mod is added to catosaur.xyz (see AGENTS.md)
 
@@ -206,6 +206,8 @@ Shared work:
 - [x] First-pass models for all four cigs approved by the owner ("chefs kiss", 2026-12-28). `scripts/variants.py` makes them from the base model. Preview: `assets/previews/variants.png`
 - [x] Each cig has its own reshaped model, icon, smoke color, recipe and health warning
 - [x] Each cig has its own config section
+- [x] The strength of every buff is a percentage in the config. Resistances use `SE_Cigarette`, because the game only has fixed steps. The strongest resistance counts, as in the base game
+- [ ] Changed buff percentages checked in game
 - [ ] Switching from one cig to another swaps the model, smoke and buff
 
 | Cig | Made with | Effect | Smoke |
@@ -225,7 +227,7 @@ Shared work:
 - [ ] **Yggdrasil Cigar:** eitr regen works
 - [x] **Yggdrasil Cigar:** thicker cigar model with a gold band
 - [ ] Recipe amounts and crafting stations fit each biome
-- [ ] All four checked in the game client
+- [x] All four checked in the game client (owner: "i checked all cigs ingame they are perfect", 2026-12-28)
 
 ### Phase 6: Silly features (0.2.0)
 

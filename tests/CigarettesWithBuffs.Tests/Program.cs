@@ -37,6 +37,28 @@ internal static class Program
             foreach (float bad in new[] { 0f, -5f, float.NaN }) Check(Near(Burn.DrainPerSecond(bad), 10f));
         });
 
+        Test("resistance: percent is taken off a normal hit", () =>
+        {
+            Check(Near(Resistance.ScaleBeforeGame(50f, 1f), 0.5f));
+            Check(Near(Resistance.ScaleBeforeGame(30f, 1f), 0.7f));
+            Check(Resistance.ScaleBeforeGame(0f, 1f) == 1f);
+            Check(Resistance.ScaleBeforeGame(100f, 1f) == 0f);
+        });
+        Test("resistance: the strongest one counts", () =>
+        {
+            // A stronger mead (0.25) wins over 50%. A 90% cig wins over the mead.
+            Check(Near(0.25f * Resistance.ScaleBeforeGame(50f, 0.25f), 0.25f));
+            Check(Near(0.25f * Resistance.ScaleBeforeGame(90f, 0.25f), 0.1f));
+        });
+        Test("resistance: still helps when weak", () => Check(Near(1.5f * Resistance.ScaleBeforeGame(50f, 1.5f), 0.75f)));
+        Test("resistance: odd values are safe", () =>
+        {
+            Check(Resistance.ScaleBeforeGame(50f, 0f) == 1f);
+            Check(Resistance.ScaleBeforeGame(-20f, 1f) == 1f);
+            Check(Resistance.ScaleBeforeGame(900f, 1f) == 0f);
+            Check(Resistance.ScaleBeforeGame(float.NaN, 1f) == 1f);
+        });
+
         Console.WriteLine(_failures == 0 ? "All tests passed." : _failures + " test(s) failed.");
         return _failures == 0 ? 0 : 1;
     }
