@@ -1,0 +1,9 @@
+{
+  "sshHost": "user@example.com",
+  "pluginsPath": "/path/to/servers/{id}/BepInEx/plugins",
+  "fileOwner": "user:group",
+  "servers": {
+    "test1": "server-id-1",
+    "test2": "server-id-2"
+  }
+}

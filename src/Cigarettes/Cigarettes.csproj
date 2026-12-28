@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- To reference another game DLL: add it here and in scripts/setup-references.ps1. -->
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(LibDir)0Harmony.dll" Private="false" />
+    <Reference Include="BepInEx" HintPath="$(LibDir)BepInEx.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(LibDir)UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(LibDir)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ParticleSystemModule" HintPath="$(LibDir)UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(LibDir)UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="assembly_valheim" HintPath="$(LibDir)assembly_valheim.dll" Private="false" />
+    <Reference Include="assembly_utils" HintPath="$(LibDir)assembly_utils.dll" Private="false" />
+    <Reference Include="assembly_guiutils" HintPath="$(LibDir)assembly_guiutils.dll" Private="false" />
+    <Reference Include="Jotunn" HintPath="$(LibDir)Jotunn.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\*" LogicalName="Cigarettes.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,258 @@
+# Cigarettes: Development Plan
+
+> **Status:** All five cigs are written, build and deploy. They registered without errors on a headless local server on 2026-12-28. The four variants have not been seen in the game client yet. Meadows Lights is written, builds and deploys. On 2026-12-28 it loaded on a headless local server without errors. The owner has tried it in game and calls it perfect. The individual gameplay checks and multiplayer are still open.
+>
+> **Purpose:** A silly mod that lets players craft cigarettes, wear them in their mouth and get a buff while they burn.
+>
+> **Authority:** This is the canonical plan for Cigarettes.
+>
+> **Target:** Valheim 1.0.32, BepInEx 5, Harmony, Jotunn, `net48`.
+
+**Checkbox rule:** tick an item only when its evidence exists. Code that compiles is not evidence of gameplay behavior.
+
+## 0. Outcome
+
+A player crafts a Meadows Lights cigarette and equips it in the trinket slot. It appears in their mouth, even with a helmet on, with a glowing tip, a thin trail of smoke and a faint haze around them. Stamina regenerates a little faster while it burns. After about 5 minutes it is used up and disappears.
+
+Version 0.1.0 was planned as Meadows Lights only. The other four cigs were ready before release, so they are included. The sillier features come later.
+
+## 1. Locked decisions
+
+- **Name:** Cigarettes. GUID: `catos.cigarettes`.
+- **Slot:** trinket. Smoking means giving up a real trinket.
+- **Burning:** durability drains only while worn. Taking the cig out pauses it. At zero it is destroyed. It can't be repaired.
+- **Runs on:** the server, plus every player who wants cigs. Players without the mod, including console players on crossplay servers, can still join. They just don't see cigs.
+- **The server or host must have the mod.** A server without it can delete dropped cigs.
+- **Cigs stay with their owner (proposed):** they can't go in chests, carts, ships or stands, and they stay in the inventory on death. Otherwise a player without the mod could delete them by accident (see section 4).
+- **Jotunn:** yes.
+- **Model:** `assets/glb/cig1.glb`, loaded from data embedded in the DLL. No Unity AssetBundle.
+- **Smoke is only visual.** It must not use the game's own smoke, which can hurt players.
+
+### Proposed defaults, to tune while testing
+
+- Recipe: 2 Dandelion + 1 Resin at a level 1 workbench, makes 1.
+- Burn time: 300 seconds.
+- Stamina regen: +25%.
+
+## 2. Goals and non-goals
+
+### Goals for 0.1.0
+
+- One craftable cig that works from crafting to burning out.
+- It sits in the mouth properly with and without helmets and beards.
+- Cigarette-like smoke and a subtle haze that other players can see.
+- It works on a dedicated server, including crossplay, with a mix of players with and without the mod.
+
+### Out of scope for 0.1.0
+
+- Packs, coughing, cravings, smoke breaks, butts and custom sounds.
+- A cig that gets visibly shorter as it burns.
+
+## 3. Player experience
+
+1. Craft Meadows Lights at a workbench. The tooltip shows the buff, the remaining burn and a silly health warning.
+2. Equip it like any trinket. It appears lit in the mouth, and the buff icon shows.
+3. **Smoke trail:** a thin, pale wisp rises from the tip, widens, curls and fades. It hangs in the air behind a moving player.
+4. **Exhale:** every several seconds, a small puff leaves the mouth.
+5. **Haze:** a few large, very faint, slow puffs drift around the head and shoulders. It must never block the player's view.
+6. Take it out to stop the burn, the buff and the smoke. Put it back to carry on.
+7. At zero, the message is "You finished your Meadows Lights", and the cig is gone.
+
+## 4. Engine facts
+
+Read from the decompiled 1.0.32 client. Re-check them after each game update.
+
+- `ItemType.Trinket` is 24. `Humanoid` keeps the worn trinket in `m_trinketItem`, separate from `m_helmetItem`.
+- `Humanoid.UpdateEquipment` drains a worn trinket if `m_useDurability` is set. The rate is `m_durabilityDrain * dt * Game.m_durabilityRate`, so a world's durability setting also changes the burn time.
+- `Humanoid.DrainEquipedItemDurability` shows `$msg_broke`, unequips the item, and removes it if `m_destroyBroken` is set.
+- `m_canBeReparied` (the game's spelling) turns off repair.
+- `Humanoid.UpdateEquipmentStatusEffects` applies the trinket's `m_equipStatusEffect` while it is worn.
+- `SE_Stats.ModifyStaminaRegen` adds `m_staminaRegenMultiplier - 1`, so 1.25 means +25%.
+- `VisEquipment.SetTrinketItem` stores the trinket's prefab hash in the player's ZDO, so other clients can show it.
+- `VisEquipment.AttachArmor` handles the trinket model. It copies each prefab child named `attach_<joint>` onto that joint and resets its local position and rotation. The mouth offset must therefore be on a child *inside* it.
+- `EnableEquippedEffects` switches on a direct child named `equiped` (the game's spelling). Smoke and glow placed there run only while worn.
+- `Humanoid.EquipItem` refuses to equip while swimming.
+
+What happens on a game without the mod:
+
+- **Worn cig:** `VisEquipment.AttachArmor` can't find the item, logs "Missing attach item" and shows nothing.
+- **Dropped cig, client:** `ZNetScene.CreateObject` logs "Missing prefab hash" and shows nothing.
+- **Dropped cig, server or host:** `ZNetScene` destroys objects it doesn't recognize.
+- **Chest:** `Inventory.Load` skips unknown items. If that player then changes the chest, `Container.Save` writes it back without the cigs, so they are **permanently deleted**.
+- **Tombstone:** it uses the same container code. One that holds only cigs looks empty to that player's game, and `TombStone.UpdateDespawn` can remove it.
+- Jotunn's `ServerMustHaveMod` level requires the mod on the server when a client has it, but not the other way round.
+
+### Still to verify
+
+- [x] Name of the head joint to use after `attach_`: `Head`. The bone is tilted 22 degrees. The mouth is at about (0, 0.046, 0.16) m from it on both body types, measured from the game's meshes
+- [x] Which vanilla item is the safest base to clone: `Resin`. Its material already uses the Standard shader with emission
+- [x] Which vanilla particle material is best to copy for smoke: `Smoke` under the `Torch` prefab. It is lit, so it goes dark at night
+- [ ] Whether Jotunn lets players without mods, including crossplay players, join with `ServerMustHaveMod` (its code does. Not tested with a real player)
+- [ ] Every way an item can enter a container or stand (from the code: drag, quick move and stacking are patched, and stands refuse items without a child named `attach`. Not tested in game)
+- [x] How to keep cigs in the inventory on death: patch `Inventory.MoveInventoryToGrave`. `m_questItem` would also work, but `Humanoid` then refuses to drop them or pick them up again
+- [ ] Whether a dropped cig fills the log of a player without the mod
+- [ ] Whether the trinket and its effects also appear correctly in the character menu and on armor stands
+
+## 5. Architecture, data and failure handling
+
+| File | Job |
+|---|---|
+| `Plugin.cs` | Entry point, Jotunn dependency, `ServerMustHaveMod` check |
+| `ModConfig.cs` | Settings |
+| `CigaretteDefinition.cs` | Data for one cig: name, recipe, buff, burn time, colors. A new cig should be mostly one new entry |
+| `CigaretteItems.cs` | Registers the item, recipe and status effect with Jotunn |
+| `WornCigarette.cs` | Runs on the worn model: exhale timing, glow flicker, live visual settings |
+| `CigaretteModel.cs` | Loads the embedded mesh and textures and builds the `attach_` hierarchy |
+| `SmokeEffects.cs` | Builds the trail, exhale and haze particle systems |
+| `Patches/` | For our items only: replaces the "broke" message, blocks containers and stands, keeps cigs on death |
+| `Logic/` | Testable code: recipe text parsing, burn time to drain rate, settings limits |
+
+- **Model data:** a script converts the GLB to a small mesh file and textures reduced to 256 px. Run `python scripts/convert-model.py` after changing the GLB.
+- **Materials:** always make new materials. Never change a shared game material.
+- **Dedicated server:** register the same prefabs, but skip textures and particles.
+- **Bad recipe setting:** log a warning and use the default recipe.
+- **Model fails to load:** log an error and keep the item usable without its model.
+- **License:** the model is "Cigarette - daily3D" by RomanMaksy, CC-BY 4.0. Credit, links and a note of our changes must ship in the README.
+
+## 6. Configuration
+
+| Section | Key | Default | Meaning |
+|---|---|---|---|
+| `General` | `Enabled` | `true` | Turns the mod on or off |
+| `Meadows Lights` | `Recipe` | `Dandelion:2,Resin:1` | Ingredients. Set by the server |
+| `Meadows Lights` | `BurnSeconds` | `300` | Burn time while worn. Set by the server |
+| `Meadows Lights` | `StaminaRegenBonus` | `0.25` | Extra stamina regen. Set by the server |
+| `Visuals` | `SmokeAmount` | `1.0` | Trail and exhale strength. 0 turns them off. Per player |
+| `Visuals` | `HazeAmount` | `1.0` | Haze strength. 0 turns it off. Per player |
+| `Visuals` | `MouthOffset`, `MouthRotation` | `(0.016, 0.046, 0.147)`, `(6, 14, 0)` | Position of the cig. Per player |
+
+## 7. Phases
+
+### Phase 0: Setup
+
+- [x] Project scaffolded from the template
+- [x] Gale profile `Cigarettes` exists, with BepInExPack and Jotunn (owner)
+- [x] `setup-references.ps1` run again so `lib/` includes Jotunn and the extra Unity modules
+- [x] Jotunn dependency added in `Plugin.cs` and `manifest.json`
+- [x] Build deploys to the profile
+- [x] Load line appears in `LogOutput.log`
+- [ ] Open items in section 4 are verified
+
+### Phase 1: Prototype (go/no-go)
+
+The riskiest part is getting the model to sit in the mouth.
+
+- [x] GLB converted, with smaller textures and a sensible size
+- [ ] Model loads in game with correct textures and no pink material
+- [ ] Test cig can be spawned and equipped as a trinket
+- [ ] It sits in the mouth and follows the head while idle, running and sitting
+- [ ] It looks right on both body types
+- [ ] It stays visible with an open helmet, a full-face helmet and a big beard
+- [ ] Default mouth position and rotation are saved
+- [x] **Go/no-go:** owner is happy with how it looks ("the meadows light is perfect", 2026-12-28)
+
+### Phase 2: Meadows Lights gameplay
+
+- [ ] Item name, description and health warning
+- [ ] Inventory icon rendered from the model
+- [ ] Recipe works at the workbench
+- [ ] Buff starts on equip and stops on unequip
+- [ ] Burn time matches the setting on a default world
+- [ ] Taking it out pauses the burn, and the remaining burn survives a relog
+- [ ] At zero, it shows the custom message and disappears
+- [ ] Other items still show the normal "broke" message
+- [ ] It can't be repaired
+- [ ] Dropping it and picking it up keeps the remaining burn
+- [ ] It can't be put in chests, carts, ships or stands, and a message says why
+- [ ] It stays in the inventory on death, and everything else goes to the tombstone as normal
+- [x] Unit tests for `Logic/` pass
+
+### Phase 3: Smoke
+
+- [ ] Glowing tip, visible at night without lighting up the area
+- [ ] Thin trail that rises, curls, widens and fades
+- [ ] Trail stays behind in the world when the player moves
+- [ ] Exhale puff at slightly random intervals
+- [ ] Subtle haze around the head and shoulders
+- [ ] Haze doesn't block the view when zoomed in or aiming a bow
+- [ ] Smoke looks right in daylight, at night and in fog
+- [ ] Smoke doesn't hurt anyone or cause the "Smoked" effect
+- [ ] Smoke stops on unequip and burnout, with no leftover objects
+- [ ] `SmokeAmount` and `HazeAmount` work, including 0
+- [ ] No noticeable FPS drop with several smokers together
+
+### Phase 4: Multiplayer and release 0.1.0
+
+- [ ] Works on a dedicated server with no errors in its log
+- [ ] A second player sees the cig, glow and smoke
+- [ ] Server settings override the players' settings
+- [ ] A PC player without any mods can join and play normally near a smoker
+- [ ] A crossplay player (console or Microsoft Store) can join and play normally near a smoker
+- [ ] Smoke, glow and haze add no networked objects of their own
+- [x] README says who needs the mod
+- [ ] Verification matrix passes
+- [ ] README, CHANGELOG, manifest and icon are final
+- [x] Model credit, source link, license link and list of changes are in the README
+- [ ] `scripts/package.ps1` succeeds
+- [ ] Mod is added to catosaur.xyz (see AGENTS.md)
+
+### Phase 5: The other biome cigs (now part of 0.1.0)
+
+Shared work:
+
+- [x] First-pass models for all four cigs approved by the owner ("chefs kiss", 2026-12-28). `scripts/variants.py` makes them from the base model. Preview: `assets/previews/variants.png`
+- [ ] Each cig has its own reshaped model, icon, smoke color, recipe and health warning
+- [x] Each cig has its own config section
+- [ ] Switching from one cig to another swaps the model, smoke and buff
+
+| Cig | Made with | Effect | Smoke |
+|---|---|---|---|
+| Swamp Menthols | Guck | Poison resistance | Green, plus a green glow on the player |
+| Frost Menthols | Freeze gland | Frost resistance | Icy blue-white |
+| Plains Reds | Cloudberry | Big stamina regen | Thick and warm grey |
+| Yggdrasil Cigar | Sap | Eitr regen, burns longer | Golden, with sparkles |
+
+- [ ] **Swamp Menthols:** resistance works against poison
+- [ ] **Swamp Menthols:** green glow is visible to others and leaves no color behind
+- [ ] **Frost Menthols:** resistance works against frost damage
+- [x] **Frost Menthols:** decided that it also prevents Freezing. Frost resistance does this by itself (`Player.UpdateEnvStatusEffects`)
+- [ ] **Frost Menthols:** no Cold or Freezing while smoking in the Mountains
+- [ ] **Plains Reds:** regen is clearly stronger than Meadows Lights
+- [ ] **Plains Reds:** extra coughing, once coughing exists in Phase 6
+- [ ] **Yggdrasil Cigar:** eitr regen works
+- [ ] **Yggdrasil Cigar:** thicker cigar model with a gold band
+- [ ] Recipe amounts and crafting stations fit each biome
+- [ ] All four checked in the game client
+
+### Phase 6: Silly features (0.2.0)
+
+- [ ] **Packs:** follow the same container and death rules as cigs. A stackable item that gives one cig when used, with a check for inventory space
+- [ ] **Coughing:** small random chance, with a sound, and it alerts nearby mobs
+- [ ] **Cravings:** mild stamina regen penalty after heavy smoking, cleared by smoking or sleeping, can be turned off
+- [ ] **Smoke breaks:** stronger buff when sitting by a fire with another smoker
+- [ ] 0.2.0 tested and released
+
+### Ideas, not committed
+
+- Flicking the butt when a cig is finished
+- The cig gets shorter as it burns
+- Rain or swimming puts it out
+- Blobs explode when you smoke near them, and tar sets you on fire
+- Haldor sells imported packs
+- Hookah, ashtray and smoke ring emote
+
+## 8. Verification matrix
+
+| Test | Expected | Evidence |
+|---|---|---|
+| Single-player | Craft, equip, burn, pause and burn out all work | |
+| Dedicated server, two clients | Both players see the cig and smoke. Server settings apply | |
+| Player without the mod joins | Joins normally. Sees no cig or smoke, and gets no errors that affect play | |
+| Crossplay player joins | Same as above | |
+| Player without the mod uses shared chests | No cigs can be lost, because none can be stored there | |
+| Player has the mod, server doesn't | Refused with a clear message | |
+| Restart and reload | Remaining burn is kept. A worn cig is still worn and smoking | |
+| Death while smoking | Cig stays in the inventory with its remaining burn. No smoke is left behind | |
+| Helmets and beards | Cig stays visible and in place | |
+| Real trinket equipped | Swaps with the cig cleanly. Real trinkets behave as normal | |
+| Mod removed from a test world | World still loads. The cigs are gone | |

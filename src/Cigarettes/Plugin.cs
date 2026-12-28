@@ -1,0 +1,52 @@
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+using Jotunn.Managers;
+using Jotunn.Utils;
+
+namespace Cigarettes
+{
+    [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
+    [BepInDependency(Jotunn.Main.ModGuid)]
+    // Players without the mod can still join. A server without it could delete dropped cigs, so it is required there.
+    [NetworkCompatibility(CompatibilityLevel.ServerMustHaveMod, VersionStrictness.Minor)]
+    public sealed class Plugin : BaseUnityPlugin
+    {
+        public const string PluginGuid = "catos.cigarettes";
+        public const string PluginName = "Cigarettes";
+        public const string PluginVersion = "0.1.0";
+
+        internal static ManualLogSource Log { get; private set; }
+
+        private readonly Harmony _harmony = new Harmony(PluginGuid);
+
+        private void Awake()
+        {
+            Log = Logger;
+            ModConfig.Bind(Config);
+            if (!ModConfig.Enabled.Value)
+            {
+                Log.LogInfo(PluginName + " is disabled in the config.");
+                return;
+            }
+
+            CustomTranslations();
+            PrefabManager.OnVanillaPrefabsAvailable += CigaretteItems.Register;
+            _harmony.PatchAll(typeof(Plugin).Assembly);
+            Log.LogInfo(PluginName + " " + PluginVersion + " loaded.");
+        }
+
+        private static void CustomTranslations()
+        {
+            var localization = LocalizationManager.Instance.GetLocalization();
+            localization.AddTranslation("English", "$cigarettes_finished", "You finished your $1");
+            localization.AddTranslation("English", "$cigarettes_nocontainer", "Cigs stay in your pocket. They would get stale in there.");
+        }
+
+        private void OnDestroy()
+        {
+            CigaretteItems.Unregister();
+            _harmony.UnpatchSelf();
+        }
+    }
+}
