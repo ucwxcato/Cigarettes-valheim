@@ -230,7 +230,7 @@ Shared work:
 - [ ] Recipe amounts and crafting stations fit each biome
 - [x] All four checked in the game client (owner: "i checked all cigs ingame they are perfect", 2026-12-28)
 
-### Phase 6: Silly features (0.2.0)
+### Phase 6: Silly features (pipe in 0.2.0, new cigs and cravings in 0.3.0)
 
 - [ ] **Packs:** follow the same container and death rules as cigs. A stackable item that gives one cig when used, with a check for inventory space
 - [ ] **Cravings:** mild stamina regen penalty after heavy smoking, cleared by smoking or sleeping, can be turned off
@@ -252,7 +252,7 @@ More cigs:
 | Northern Lights | Deep North | Lingonberries, Dandelion | +10% movement speed | Green and violet, like an aurora |
 
 - [x] Models, icons, recipes, health warnings and config sections for all four. They register on a local headless server and all ingredients exist (2026-12-29). Preview: `assets/previews/variants2.png`, made by `scripts/render-preview.py`
-- [ ] All four checked in the game client: look, smoke colors and falling embers
+- [x] All four checked in the game client (owner: "they work great", 2026-12-29)
 - [ ] **Blueberry Blunt:** health regen works
 - [ ] **Ashen Cheroot:** resistance works against fire and burning
 - [ ] **Northern Lights:** movement speed works
@@ -288,7 +288,8 @@ Refillable pipe (approved by the owner, 2026-12-28):
 - [ ] Filling by dragging, burning, going out and refilling work in game, and the herb and remaining burn survive a relog
 - [ ] Other players with the mod see the right smoke color
 
-- [ ] 0.2.0 tested and released
+- [x] 0.3.0 packaged (`dist/CigarettesWithBuffs-0.3.0.zip`)
+- [ ] 0.3.0 released
 
 ### Ideas, not committed
 

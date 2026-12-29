@@ -14,7 +14,7 @@ namespace CigarettesWithBuffs
     {
         public const string PluginGuid = "catos.cigaretteswithbuffs";
         public const string PluginName = "Cigarettes With Buffs";
-        public const string PluginVersion = "0.2.0";
+        public const string PluginVersion = "0.3.0";
 
         internal static ManualLogSource Log { get; private set; }
 
