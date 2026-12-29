@@ -2,7 +2,9 @@
 
 ![The five cigs up close and in a viking's mouth: Meadows Lights, Swamp Menthols, Frost Menthols, Plains Reds and the Yggdrasil Cigar](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/previews/variants.png)
 
-Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while it burns. There are five kinds, from a humble dandelion roll-up to a glowing Yggdrasil cigar, plus a carved pipe you can refill with different herbs.
+![Four more cigs up close and in a viking's mouth: Blueberry Blunt, Salty Seadog, Ashen Cheroot and Northern Lights](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/previews/variants2.png)
+
+Craft a cigarette, stick it in your viking's mouth and enjoy a small buff while it burns. There are nine kinds, from a humble dandelion roll-up to a twist of northern lights, plus a carved pipe you can refill with different herbs.
 
 ## The cigs
 
@@ -35,6 +37,22 @@ Thicker, with heavier smoke. **+60% stamina regen** for 5 minutes.
 ![A viking with a fat brown cigar with a gold band and a golden tip](https://raw.githubusercontent.com/ucwxcato/Cigarettes-valheim/main/assets/screenshots/yggdrasilcigar.png)
 
 A fat cigar with glowing runes, golden smoke and sparkles. **+50% eitr regen** for 10 minutes.
+
+### Blueberry Blunt
+
+Fat, purple and with real berries stuck to it. **+40% health regen** for 5 minutes.
+
+### Salty Seadog
+
+Sailor stripes, a bit of rope and a few barnacles. **The wind stays behind the ship you are on** for 5 minutes. It works for passengers too, even if the player steering doesn't have the mod.
+
+### Ashen Cheroot
+
+Charred, cracked and dropping embers. **-50% fire damage** for 5 minutes.
+
+### Northern Lights
+
+Starry paper with green and violet smoke. **+10% movement speed** for 5 minutes.
 
 ## The pipe
 
@@ -77,6 +95,10 @@ To install by hand, install BepInExPack and Jotunn, then put `CigarettesWithBuff
 | Frost Menthols | 1 Freeze gland, 2 Dandelion | Workbench 3 | -50% frost damage, and keeps off the cold | 5 min |
 | Plains Reds | 3 Cloudberries, 2 Dandelion | Workbench 4 | +60% stamina regen | 5 min |
 | Yggdrasil Cigar | 3 Sap, 4 Dandelion | Galdr table | +50% eitr regen | 10 min |
+| Blueberry Blunt | 3 Blueberries, 2 Dandelion | Workbench 2 | +40% health regen | 5 min |
+| Salty Seadog | 2 Chitin, 2 Dandelion | Workbench 3 | Wind stays behind your ship | 5 min |
+| Ashen Cheroot | 2 Fiddlehead, 2 Dandelion | Workbench 5 | -50% fire damage | 5 min |
+| Northern Lights | 3 Lingonberries, 2 Dandelion | Workbench 5 | +10% movement speed | 5 min |
 
 Equip a cig to light it. It goes in the trinket slot and appears in your mouth, even with a helmet on. Take it out to save the rest for later.
 
@@ -95,6 +117,9 @@ The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears af
 | `Swamp Menthols` / `PoisonResistancePercent` | `50` | How much less poison damage you take. The server decides |
 | `Frost Menthols` / `FrostResistancePercent` | `50` | How much less frost damage you take. The server decides |
 | `Yggdrasil Cigar` / `EitrRegenPercent` | `50` | Extra eitr regen in percent. The server decides |
+| `Blueberry Blunt` / `HealthRegenPercent` | `40` | Extra health regen in percent. The server decides |
+| `Ashen Cheroot` / `FireResistancePercent` | `50` | How much less fire damage you take. The server decides |
+| `Northern Lights` / `SpeedPercent` | `10` | How much faster you move. The server decides |
 | Each filled pipe / `Herb` | see above | What fills the bowl, and how many. The server decides |
 | Each filled pipe / `BurnSeconds` | `600` | Burn time of one bowl. The server decides |
 | `Dandelion Pipe` / `RunStaminaPercent` | `20` | How much less stamina running costs. The server decides |
@@ -102,6 +127,9 @@ The config file is `BepInEx/config/catos.cigaretteswithbuffs.cfg`. It appears af
 | `Barley Pipe` / `CarryWeight` | `50` | Extra carry weight. The server decides |
 | `Cloudberry Pipe` / `SkillPercent` | `20` | How much faster skills go up. The server decides |
 | `Magecap Pipe` / `FallDamagePercent` | `50` | How much less fall damage you take. The server decides |
+| `Cravings` / `Enabled` | `true` | After smoking a lot without sleeping, stamina comes back slower. Only affects you. Set to `false` to turn it off |
+| `Cravings` / `AfterCigs` | `4` | How many cigs you can light before a craving starts. Sleeping resets the count. Only affects you |
+| `Cravings` / `StaminaPercent` | `15` | How much slower stamina comes back during a craving. Only affects you |
 | `Visuals` / `SmokeAmount` | `1` | Smoke trail and exhaled puffs on your screen. 0 turns them off |
 | `Visuals` / `HazeAmount` | `1` | Faint haze around smokers on your screen. 0 turns it off |
 | `Visuals` / `MouthOffset`, `MouthRotation` | | Position and angle of the cig or pipe on your screen |

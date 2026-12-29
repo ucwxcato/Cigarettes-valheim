@@ -47,6 +47,7 @@ namespace CigarettesWithBuffs
             SetRate(equipped.Find(SmokeEffects.Trail), SmokeEffects.TrailRate * SmokeDensity * ModConfig.SmokeAmount.Value);
             SetRate(equipped.Find(SmokeEffects.Haze), SmokeEffects.HazeRate * SmokeDensity * ModConfig.HazeAmount.Value);
             SetRate(equipped.Find(SmokeEffects.Sparkle), SmokeEffects.SparkleRate * ModConfig.SmokeAmount.Value);
+            SetRate(equipped.Find(SmokeEffects.Embers), SmokeEffects.EmberRate * ModConfig.SmokeAmount.Value);
         }
 
         private static void SetRate(Transform system, float rate)

@@ -23,6 +23,10 @@ namespace CigarettesWithBuffs
         internal float DefaultCarryWeight;
         internal float DefaultSkillPercent;
         internal float DefaultFallDamagePercent;
+        internal float DefaultHealthRegenPercent;
+        internal float DefaultSpeedPercent;
+        // Keeps the wind behind the ship the smoker is on.
+        internal bool TurnsWind;
 
         // Pipes only. The herb that fills the bowl, written like a recipe. Null for the empty pipe.
         internal string DefaultHerb;
@@ -36,6 +40,8 @@ namespace CigarettesWithBuffs
         // Where the smoke starts, in units of the model's length. Null means the far end.
         internal Vector3? Ember;
         internal Color SmokeColor;
+        // Each puff gets a color between the two. Null means one color.
+        internal Color? SmokeColor2;
         internal float SmokeDensity = 1f;
         internal Color EmberColor = new Color(1f, 0.45f, 0.15f);
         // The base texture's ember is dark orange. The variants' embers already have their final color.
@@ -43,6 +49,7 @@ namespace CigarettesWithBuffs
         // Alpha 0 means none.
         internal Color BodyGlow;
         internal Color Sparkles;
+        internal Color FallingEmbers;
 
         internal ConfigEntry<string> Recipe;
         internal ConfigEntry<float> BurnSeconds;
@@ -56,6 +63,8 @@ namespace CigarettesWithBuffs
         internal ConfigEntry<float> CarryWeight;
         internal ConfigEntry<float> SkillPercent;
         internal ConfigEntry<float> FallDamagePercent;
+        internal ConfigEntry<float> HealthRegenPercent;
+        internal ConfigEntry<float> SpeedPercent;
 
         internal bool IsPipe => Model == PipeModel;
         // The empty pipe is worn like the others, but gives no smoke or buff and never runs out.
@@ -159,6 +168,83 @@ namespace CigarettesWithBuffs
             Sparkles = new Color(1f, 0.8f, 0.35f, 1f)
         };
 
+        internal static readonly CigaretteDefinition BlueberryBlunt = new CigaretteDefinition
+        {
+            PrefabName = "CigBlueberryBlunt",
+            DisplayName = "Blueberry Blunt",
+            Description = "Fat, sticky and rolled in a leaf nobody could name. Counts as fruit, so it must be healthy.",
+            DefaultRecipe = "Blueberries:3,Dandelion:2",
+            Station = "piece_workbench",
+            StationLevel = 2,
+            DefaultBurnSeconds = 300f,
+            DefaultHealthRegenPercent = 40f,
+            HealthWarning = "Warning: does not count as one of your five a day.",
+            Model = "cig_blueberry",
+            Icon = "icon_blueberry.png",
+            WornLength = 0.125f,
+            SmokeColor = new Color(0.66f, 0.56f, 1f),
+            SmokeDensity = 1.3f,
+            EmberColor = new Color(0.55f, 0.38f, 1f)
+        };
+
+        internal static readonly CigaretteDefinition SaltySeadog = new CigaretteDefinition
+        {
+            PrefabName = "CigSaltySeadog",
+            DisplayName = "Salty Seadog",
+            Description = "Tastes of rope, barnacles and bad decisions. The wind always blows your way, mostly to get away from the smell.",
+            DefaultRecipe = "Chitin:2,Dandelion:2",
+            Station = "piece_workbench",
+            StationLevel = 3,
+            DefaultBurnSeconds = 300f,
+            TurnsWind = true,
+            HealthWarning = "Warning: scurvy is no longer your biggest problem.",
+            Model = "cig_seadog",
+            Icon = "icon_seadog.png",
+            SmokeColor = new Color(0.6f, 0.7f, 0.72f),
+            SmokeDensity = 1.2f,
+            EmberColor = new Color(1f, 0.6f, 0.25f)
+        };
+
+        internal static readonly CigaretteDefinition AshenCheroot = new CigaretteDefinition
+        {
+            PrefabName = "CigAshenCheroot",
+            DisplayName = "Ashen Cheroot",
+            Description = "Already on fire when you bought it. After this, the rest of the Ashlands feels mild.",
+            DefaultRecipe = "Fiddleheadfern:2,Dandelion:2",
+            Station = "piece_workbench",
+            StationLevel = 5,
+            DefaultBurnSeconds = 300f,
+            Resists = HitData.DamageType.Fire,
+            DefaultResistancePercent = 50f,
+            HealthWarning = "Warning: keep away from beards.",
+            Model = "cig_ashen",
+            Icon = "icon_ashen.png",
+            WornLength = 0.13f,
+            SmokeColor = new Color(0.27f, 0.25f, 0.25f),
+            SmokeDensity = 1.4f,
+            EmberColor = new Color(1f, 0.35f, 0.08f),
+            FallingEmbers = new Color(1f, 0.42f, 0.1f, 1f)
+        };
+
+        internal static readonly CigaretteDefinition NorthernLights = new CigaretteDefinition
+        {
+            PrefabName = "CigNorthernLights",
+            DisplayName = "Northern Lights",
+            Description = "Lingonberry, stardust and a long winter with nothing else to do. Your feet barely touch the snow.",
+            DefaultRecipe = "Lingonberry:3,Dandelion:2",
+            Station = "piece_workbench",
+            StationLevel = 5,
+            DefaultBurnSeconds = 300f,
+            DefaultSpeedPercent = 10f,
+            HealthWarning = "Warning: if the sky talks back, put it out.",
+            Model = "cig_northern",
+            Icon = "icon_northern.png",
+            SmokeColor = new Color(0.35f, 1f, 0.68f),
+            SmokeColor2 = new Color(0.68f, 0.42f, 1f),
+            SmokeDensity = 1.2f,
+            EmberColor = new Color(0.27f, 1f, 0.69f)
+        };
+
         internal static readonly CigaretteDefinition EmptyPipe = Pipe(new CigaretteDefinition
         {
             PrefabName = "CigPipe",
@@ -239,6 +325,7 @@ namespace CigarettesWithBuffs
         internal static readonly CigaretteDefinition[] All =
         {
             MeadowsLights, SwampMenthols, FrostMenthols, PlainsReds, YggdrasilCigar,
+            BlueberryBlunt, SaltySeadog, AshenCheroot, NorthernLights,
             EmptyPipe, DandelionPipe, ThistlePipe, BarleyPipe, CloudberryPipe, MagecapPipe
         };
 

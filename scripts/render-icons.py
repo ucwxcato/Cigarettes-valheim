@@ -24,8 +24,8 @@ def raster(m,V,R,scale,ctr,W,H,img=None,zb=None,cull=True):
         zb[gy[k],gx[k]]=z[k];img[gy[k],gx[k],:3]=np.clip(B[iv,iu]*(.42+.7*np.clip(nn@l,0,1))[:,None]+E[iv,iu]*1.6,0,255);img[gy[k],gx[k],3]=255
     return img
 
-for k in('swamp','frost','plains','yggdrasil'):
-    m=load('cig_'+k);r=1.7 if k!='yggdrasil' else 1.45;V=m[0]*[r,r,1]
+for k in('swamp','frost','plains','yggdrasil','blueberry','seadog','ashen','northern'):
+    m=load('cig_'+k);r=dict(yggdrasil=1.45,blueberry=1.4,ashen=1.5).get(k,1.7);V=m[0]*[r,r,1]
     im=raster(m,V,rz(38)@rx(-12)@ry(75)@rz(200),512*.84,np.array([0,0,.5]),512,512)
     ic=Image.fromarray(im.astype(np.uint8),'RGBA');b=ic.getbbox();print(k,b);assert b[0]>0 and b[1]>0 and b[2]<512 and b[3]<512
     ic=ic.resize((128,128),Image.LANCZOS);ic.save(A+'icon_'+k+'.png',optimize=True)

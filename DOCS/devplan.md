@@ -73,6 +73,7 @@ Read from the decompiled 1.0.32 client. Re-check them after each game update.
 - `Humanoid.EquipItem` refuses to equip while swimming.
 - `EnvMan.UpdateWind` turns the wind to the ship's forward direction while `Ship.IsWindControllActive()` is true. That needs one player aboard with the `SailingPower` status attribute. `SEMan` stores attributes in the player's ZDO, so it also works when the player steering doesn't have the mod. Near the edge of the world the game ignores it.
 - `ItemData.m_customData` is saved with the item, so it can hold what a pipe is filled with.
+- `Player.EquipInventoryItems` re-equips worn items on load with `triggerEquipEffects: false`. A real equip uses the default `true`. Cravings count only the real equip, so loading a character doesn't add a cig.
 
 What happens on a game without the mod:
 
@@ -233,6 +234,12 @@ Shared work:
 
 - [ ] **Packs:** follow the same container and death rules as cigs. A stackable item that gives one cig when used, with a check for inventory space
 - [ ] **Cravings:** mild stamina regen penalty after heavy smoking, cleared by smoking or sleeping, can be turned off
+  - [x] Code and per-player settings (`Cravings` section) written, and the count is kept in `Player.m_customData`, which the game saves with the character. Logic tests pass (`Craving` in `Logic/`, 2026-12-29)
+  - [ ] In game: the craving starts after `AfterCigs` cigs, and stamina regen is slower by `StaminaPercent`
+  - [ ] In game: lighting another cig clears the craving, and waking from sleep clears it
+  - [ ] In game: the count survives a relog
+  - [ ] In game: `Enabled` set to `false` stops the count and the penalty
+  - [ ] In game: loading a character with a cig worn doesn't count as a new cig
 - [ ] **Smoke breaks:** stronger buff when sitting by a fire with another smoker
 
 More cigs:
@@ -241,14 +248,18 @@ More cigs:
 |---|---|---|---|---|
 | Blueberry Blunt | Black Forest | Blueberries, Dandelion | Faster health regen | Blue-violet |
 | Salty Seadog | Ocean | Chitin, Dandelion | Wind stays behind the ship you are on | Sea-grey |
-| Ashen Cheroot | Ashlands | Fiddlehead, Dandelion | Fire resistance | Dark, with embers falling off the tip |
-| Deep North cig (name open) | Deep North | An ingredient from that biome (open) | Open | Open |
+| Ashen Cheroot | Ashlands | Fiddlehead (`Fiddleheadfern`), Dandelion | Fire resistance | Dark, with embers falling off the tip |
+| Northern Lights | Deep North | Lingonberries, Dandelion | +10% movement speed | Green and violet, like an aurora |
 
-- [ ] Models, icons, recipes, health warnings and config sections for all four
-- [ ] **Salty Seadog:** uses the game's own `SailingPower` attribute, so no wind patch is needed
+- [x] Models, icons, recipes, health warnings and config sections for all four. They register on a local headless server and all ingredients exist (2026-12-29). Preview: `assets/previews/variants2.png`, made by `scripts/render-preview.py`
+- [ ] All four checked in the game client: look, smoke colors and falling embers
+- [ ] **Blueberry Blunt:** health regen works
+- [ ] **Ashen Cheroot:** resistance works against fire and burning
+- [ ] **Northern Lights:** movement speed works
+- [x] **Salty Seadog:** uses the game's own `SailingPower` attribute, so no wind patch is needed
 - [ ] **Salty Seadog:** wind follows the ship while the cig burns, and returns to normal when it is out
 - [ ] **Salty Seadog:** works as a passenger, including when the player steering doesn't have the mod
-- [ ] **Deep North cig:** name, ingredient and effect decided
+- [x] **Deep North cig:** name, ingredient and effect chosen: Northern Lights. The owner can still change them
 
 Refillable pipe (approved by the owner, 2026-12-28):
 

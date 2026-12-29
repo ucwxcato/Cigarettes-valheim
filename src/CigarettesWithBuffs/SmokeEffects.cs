@@ -13,16 +13,18 @@ namespace CigarettesWithBuffs
         internal const string Glow = "glow";
         internal const string Sparkle = "sparkle";
 
+        internal const string Embers = "embers";
+
         internal const float TrailRate = 16f;
         internal const float HazeRate = 1.6f;
         internal const float SparkleRate = 5f;
+        internal const float EmberRate = 4f;
 
         private static Material _thinSmoke;
         private static Material _hazeSmoke;
 
         internal static void Build(Transform parent, Texture2D puff, CigaretteDefinition cig)
         {
-            Color color = cig.SmokeColor;
             AddLight(parent, Glow, cig.EmberColor, 0.6f, WornCigarette.GlowIntensity);
             if (cig.BodyGlow.a > 0f)
             {
@@ -31,6 +33,7 @@ namespace CigarettesWithBuffs
                 body.localPosition = new Vector3(0f, -0.35f, 0.45f);
             }
             if (cig.Sparkles.a > 0f) AddSparkles(parent, cig.Sparkles);
+            if (cig.FallingEmbers.a > 0f) AddEmbers(parent, cig.FallingEmbers);
 
             Material template = FindTemplate();
             if (template == null)
@@ -44,15 +47,16 @@ namespace CigarettesWithBuffs
                 _thinSmoke = CopyMaterial(template, puff, "Cigarettes_smoke", 12f);
                 _hazeSmoke = CopyMaterial(template, puff, "Cigarettes_haze", 1f);
             }
-            AddTrail(parent, color);
-            AddExhale(parent, color);
-            AddHaze(parent, color);
+            AddTrail(parent, cig);
+            AddExhale(parent, cig);
+            AddHaze(parent, cig);
         }
 
         internal static void Place(Transform parent, Vector3 filter, Vector3 tip, Vector3 glowOffset)
         {
             Move(parent, Trail, tip);
             Move(parent, Sparkle, tip);
+            Move(parent, Embers, tip);
             Move(parent, Glow, tip + glowOffset);
             Move(parent, Exhale, filter + new Vector3(-0.012f, 0f, 0.03f));
         }
@@ -64,13 +68,13 @@ namespace CigarettesWithBuffs
         }
 
         // A thin ribbon from the tip that rises, curls, widens and fades.
-        private static void AddTrail(Transform parent, Color color)
+        private static void AddTrail(Transform parent, CigaretteDefinition cig)
         {
             ParticleSystem ps = NewSystem(parent, Trail, _thinSmoke, 160);
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(2.4f, 3.6f);
             main.startSize = new ParticleSystem.MinMaxCurve(0.022f, 0.034f);
-            main.startColor = WithAlpha(color, 0.5f);
+            main.startColor = Smoke(cig, 0.5f);
             var emission = ps.emission;
             emission.rateOverTime = TrailRate;
             Rise(ps, 0.26f, 0.36f);
@@ -80,14 +84,14 @@ namespace CigarettesWithBuffs
         }
 
         // Emitted in short bursts by WornCigarette.
-        private static void AddExhale(Transform parent, Color color)
+        private static void AddExhale(Transform parent, CigaretteDefinition cig)
         {
             ParticleSystem ps = NewSystem(parent, Exhale, _thinSmoke, 40);
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(1.4f, 2.4f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.45f, 0.95f);
             main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.09f);
-            main.startColor = WithAlpha(color, 0.3f);
+            main.startColor = Smoke(cig, 0.3f);
             var emission = ps.emission;
             emission.enabled = false;
             var shape = ps.shape;
@@ -106,14 +110,14 @@ namespace CigarettesWithBuffs
         }
 
         // A few large, very faint puffs around the head and shoulders.
-        private static void AddHaze(Transform parent, Color color)
+        private static void AddHaze(Transform parent, CigaretteDefinition cig)
         {
             ParticleSystem ps = NewSystem(parent, Haze, _hazeSmoke, 14);
             ps.transform.localPosition = new Vector3(0f, 0.02f, 0.1f);
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(4f, 6.5f);
             main.startSize = new ParticleSystem.MinMaxCurve(0.45f, 0.8f);
-            main.startColor = WithAlpha(color, 0.07f);
+            main.startColor = Smoke(cig, 0.07f);
             var emission = ps.emission;
             emission.rateOverTime = HazeRate;
             var shape = ps.shape;
@@ -142,6 +146,25 @@ namespace CigarettesWithBuffs
             Curl(ps, 0.22f, 1.6f);
             Grow(ps, 1f, 0.3f);
             Fade(ps, 0.15f, 0.6f);
+        }
+
+        // Glowing bits that drop off the tip and go out on the way down.
+        private static void AddEmbers(Transform parent, Color color)
+        {
+            Material material = SparkleMaterial();
+            if (material == null) return;
+            ParticleSystem ps = NewSystem(parent, Embers, material, 24);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.7f, 1.4f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.028f);
+            main.startColor = color;
+            main.gravityModifier = 0.09f;
+            var emission = ps.emission;
+            emission.rateOverTime = EmberRate;
+            Rise(ps, -0.12f, 0.02f);
+            Curl(ps, 0.1f, 1.8f);
+            Grow(ps, 1f, 0.35f);
+            Fade(ps, 0.05f, 0.7f);
         }
 
         private static Transform AddLight(Transform parent, string name, Color color, float range, float intensity)
@@ -224,6 +247,14 @@ namespace CigarettesWithBuffs
             var color = ps.colorOverLifetime;
             color.enabled = true;
             color.color = gradient;
+        }
+
+        private static ParticleSystem.MinMaxGradient Smoke(CigaretteDefinition cig, float alpha)
+        {
+            Color color = WithAlpha(cig.SmokeColor, alpha);
+            return cig.SmokeColor2.HasValue
+                ? new ParticleSystem.MinMaxGradient(color, WithAlpha(cig.SmokeColor2.Value, alpha))
+                : new ParticleSystem.MinMaxGradient(color);
         }
 
         private static Color WithAlpha(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);

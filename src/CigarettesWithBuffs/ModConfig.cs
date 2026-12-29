@@ -7,6 +7,9 @@ namespace CigarettesWithBuffs
     internal static class ModConfig
     {
         internal static ConfigEntry<bool> Enabled;
+        internal static ConfigEntry<bool> CravingsEnabled;
+        internal static ConfigEntry<int> CravingAfterCigs;
+        internal static ConfigEntry<float> CravingStaminaPercent;
         internal static ConfigEntry<float> SmokeAmount;
         internal static ConfigEntry<float> HazeAmount;
         internal static ConfigEntry<Vector3> MouthOffset;
@@ -18,6 +21,16 @@ namespace CigarettesWithBuffs
         internal static void Bind(ConfigFile config)
         {
             Enabled = config.Bind("General", "Enabled", true, "Turns the mod on or off. Restart after changing it.");
+
+            // Cravings only touch your own stamina, so each player sets them for themselves.
+            CravingsEnabled = config.Bind("Cravings", "Enabled", true,
+                "After smoking a lot without sleeping, stamina comes back a little slower until you smoke again or sleep. Set to false to turn this off.");
+            CravingAfterCigs = config.Bind("Cravings", "AfterCigs", 4,
+                new ConfigDescription("How many cigs you can light before a craving starts. Sleeping resets the count.",
+                    new AcceptableValueRange<int>(Logic.Craving.MinAfterCigs, Logic.Craving.MaxAfterCigs)));
+            CravingStaminaPercent = config.Bind("Cravings", "StaminaPercent", 15f,
+                new ConfigDescription("How much slower stamina comes back during a craving, in percent.",
+                    new AcceptableValueRange<float>(0f, Logic.Craving.MaxPercent)));
 
             foreach (CigaretteDefinition cig in CigaretteDefinition.All)
             {
@@ -72,6 +85,16 @@ namespace CigarettesWithBuffs
                 {
                     cig.SkillPercent = Amount(config, cig, "SkillPercent", cig.DefaultSkillPercent, 500f,
                         "How much faster skills go up while smoking, in percent.");
+                }
+                if (cig.DefaultHealthRegenPercent > 0f)
+                {
+                    cig.HealthRegenPercent = Amount(config, cig, "HealthRegenPercent", cig.DefaultHealthRegenPercent, 500f,
+                        "Extra health regeneration while smoking, in percent. 40 means +40%.");
+                }
+                if (cig.DefaultSpeedPercent > 0f)
+                {
+                    cig.SpeedPercent = Amount(config, cig, "SpeedPercent", cig.DefaultSpeedPercent, 100f,
+                        "How much faster you move while smoking, in percent.");
                 }
                 if (cig.DefaultFallDamagePercent > 0f)
                 {

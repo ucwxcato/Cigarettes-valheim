@@ -22,6 +22,10 @@ namespace CigarettesWithBuffs
             m_addMaxCarryWeight = Definition.CarryWeight?.Value ?? 0f;
             m_raiseSkill = Definition.SkillPercent != null ? Skills.SkillType.All : Skills.SkillType.None;
             m_raiseSkillModifier = (Definition.SkillPercent?.Value ?? 0f) / 100f;
+            m_healthRegenMultiplier = 1f + (Definition.HealthRegenPercent?.Value ?? 0f) / 100f;
+            m_speedModifier = (Definition.SpeedPercent?.Value ?? 0f) / 100f;
+            // The game turns the wind for a ship with this attribute on board. It also reaches players without the mod.
+            m_attributes = Definition.TurnsWind ? StatusAttribute.SailingPower : StatusAttribute.None;
             m_fallDamageModifier = -(Definition.FallDamagePercent?.Value ?? 0f) / 100f;
         }
 
@@ -34,6 +38,7 @@ namespace CigarettesWithBuffs
                 Factor(m_character.GetDamageModifiers().GetModifier(Definition.Resists)));
             if (Definition.Resists == HitData.DamageType.Poison) hit.m_damage.m_poison *= scale;
             if (Definition.Resists == HitData.DamageType.Frost) hit.m_damage.m_frost *= scale;
+            if (Definition.Resists == HitData.DamageType.Fire) hit.m_damage.m_fire *= scale;
         }
 
         // Any frost resistance keeps players from getting Cold or Freezing, so report some during that check only.
@@ -54,6 +59,7 @@ namespace CigarettesWithBuffs
             {
                 text += "$cigarettes_skills: <color=orange>+" + Definition.SkillPercent.Value.ToString("0") + "%</color>\n";
             }
+            if (Definition.TurnsWind) text += "$cigarettes_wind\n";
             if (Definition.ResistancePercent == null) return text;
             text += "$cigarettes_" + Definition.Resists.ToString().ToLowerInvariant() + "damage: <color=orange>-" +
                     Definition.ResistancePercent.Value.ToString("0") + "%</color>\n";

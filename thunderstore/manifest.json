@@ -2,7 +2,7 @@
   "name": "CigarettesWithBuffs",
   "version_number": "0.2.0",
   "website_url": "https://github.com/ucwxcato/Cigarettes-valheim",
-  "description": "Craft five kinds of cigs and a refillable pipe, and smoke them for buffs. They sit lit in your mouth, helmet or not. Needed on the server; players without the mod can still join.",
+  "description": "Craft nine kinds of cigs and a refillable pipe, and smoke them for buffs. They sit lit in your mouth, helmet or not. Needed on the server; players without the mod can still join.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360",
     "ValheimModding-Jotunn-2.30.3"

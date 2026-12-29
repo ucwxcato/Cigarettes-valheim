@@ -68,6 +68,42 @@ internal static class Program
             Check(Resistance.ScaleBeforeGame(float.NaN, 1f) == 1f);
         });
 
+        Test("craving: starts after the set number of cigs", () =>
+        {
+            Check(!Craving.Active(3, 4));
+            Check(Craving.Active(4, 4));
+            Check(Craving.Active(9, 4));
+        });
+        Test("craving: a setting of 0 never gives one", () => Check(!Craving.Active(100, 0)));
+        Test("craving: counts cigs until it starts", () =>
+        {
+            int smokes = 0;
+            for (int i = 0; i < 4; i++) smokes = Craving.AfterLit(smokes, 4);
+            Check(smokes == 4 && Craving.Active(smokes, 4), "after four cigs " + smokes);
+        });
+        Test("craving: lighting another cig clears it", () =>
+        {
+            int smokes = Craving.AfterLit(4, 4);
+            Check(smokes == 0 && !Craving.Active(smokes, 4));
+            // The count starts again from the beginning.
+            Check(Craving.AfterLit(smokes, 4) == 1);
+        });
+        Test("craving: sleeping clears the count", () => Check(Craving.AfterRest() == 0 && !Craving.Active(Craving.AfterRest(), 1)));
+        Test("craving: no penalty until it starts", () => Check(Craving.StaminaRegenMultiplier(3, 4, 15f) == 1f));
+        Test("craving: stamina comes back slower by the set percent", () =>
+        {
+            Check(Near(Craving.StaminaRegenMultiplier(4, 4, 15f), 0.85f));
+            Check(Near(Craving.StaminaRegenMultiplier(4, 4, 50f), 0.5f));
+        });
+        Test("craving: percent is kept between 0 and 100", () =>
+        {
+            Check(Craving.StaminaRegenMultiplier(4, 4, 0f) == 1f);
+            Check(Craving.StaminaRegenMultiplier(4, 4, 100f) == 0f);
+            Check(Craving.StaminaRegenMultiplier(4, 4, 400f) == 0f);
+            Check(Craving.StaminaRegenMultiplier(4, 4, -10f) == 1f);
+            Check(Craving.StaminaRegenMultiplier(4, 4, float.NaN) == 1f);
+        });
+
         Console.WriteLine(_failures == 0 ? "All tests passed." : _failures + " test(s) failed.");
         return _failures == 0 ? 0 : 1;
     }

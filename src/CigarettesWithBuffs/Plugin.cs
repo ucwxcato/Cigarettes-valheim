@@ -42,6 +42,8 @@ namespace CigarettesWithBuffs
             localization.AddTranslation("English", "$cigarettes_finished", "You finished your $1");
             localization.AddTranslation("English", "$cigarettes_poisondamage", "Poison damage");
             localization.AddTranslation("English", "$cigarettes_frostdamage", "Frost damage");
+            localization.AddTranslation("English", "$cigarettes_firedamage", "Fire damage");
+            localization.AddTranslation("English", "$cigarettes_wind", "The wind stays behind the ship you are on");
             localization.AddTranslation("English", "$cigarettes_warm", "Keeps off the cold");
             localization.AddTranslation("English", "$cigarettes_nocontainer", "Your smokes stay in your pocket. They would get stale in there.");
             localization.AddTranslation("English", "$cigarettes_wentout", "Your $1 went out");
@@ -49,6 +51,8 @@ namespace CigarettesWithBuffs
             localization.AddTranslation("English", "$cigarettes_needmore", "The bowl needs $1 x $2");
             localization.AddTranslation("English", "$cigarettes_full", "The bowl is already full");
             localization.AddTranslation("English", "$cigarettes_skills", "Skill gain");
+            localization.AddTranslation("English", "$cigarettes_craving", "You're craving a smoke. Your stamina comes back slower.");
+            localization.AddTranslation("English", "$cigarettes_satisfied", "That hit the spot. The craving is gone.");
         }
 
         private void OnDestroy()
